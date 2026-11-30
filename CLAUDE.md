@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Galaxy Stats generates standalone HTML reports for "Once Upon a Galaxy" tournament statistics. The project consists of:
+Galaxy Stats generates static HTML reports for "Once Upon a Galaxy" tournament statistics. The project consists of:
 - **Python ETL**: Parses event HTML from galaxy.fun into interactive HTML reports
-- **Static HTML**: Self-contained reports with embedded CSS/JS (no build step required)
+- **Static HTML**: No build step; reports link shared CSS/JS from `docs/assets/` (see Report Structure)
 - **GitHub Pages**: Serves the `docs/` folder directly
 
 **Deployed site:** https://www.galaxy-stats.com
@@ -18,7 +18,7 @@ Galaxy Stats generates standalone HTML reports for "Once Upon a Galaxy" tourname
 ### Report Generation (via Makefile)
 
 ```bash
-# Full workflow with archetype overrides: parse → analyze → finalize → render → copy → update (6 steps)
+# Full workflow with archetype overrides: parse → analyze → finalize → render → copy → sitemap (6 steps)
 make report HTML_FILE=context/2026-03.html EVENT_ID=2026-03
 
 # Full workflow without overrides (auto-generated clusters)
@@ -30,7 +30,7 @@ make etl-analyze EVENT_ID=2026-03
 make etl-finalize-with-overrides EVENT_ID=2026-03  # or: make etl-finalize (no overrides)
 make etl-render EVENT_ID=2026-03
 make copy-report EVENT_ID=2026-03
-make update-latest EVENT_ID=2026-03
+make generate-sitemap
 ```
 
 **Important:** Use `HTML_FILE=context/2026-03.html` (relative to etl/ directory), NOT `etl/context/2026-03.html`
@@ -149,20 +149,20 @@ Event HTML files are processed through a **6-stage ETL pipeline**:
 
 **Stage 4: Render** (`render_report.py`)
 - **Input:** `etl/dist/events/<event-id>/analysis.json`
-- **Output:** `etl/dist/events/<event-id>/report.html` (standalone HTML)
-- **What it does:** Generates self-contained HTML with embedded CSS/JS/data
+- **Output:** `etl/dist/events/<event-id>/report.html`
+- **What it does:** Generates the HTML with the analysis inlined as JSON; CSS/JS are linked from `docs/assets/` (see Report Structure)
 
 **Stages 5-6: Deploy**
 - **Copy:** Moves report to `docs/reports/<event-id>/index.html`
-- **Update:** Updates root `docs/index.html` redirect to latest event
+- **Sitemap:** Regenerates `docs/sitemap.xml`
 
 ### Report Structure
 
-Each report is a single, self-contained HTML file with:
-- **Embedded CSS**: Dark theme with custom typography (Playfair Display, IBM Plex)
-- **Embedded JSON**: Tournament data in a `DATA` constant
-- **Interactive JavaScript**: Tab navigation, animated charts, toggle views
-- **No external dependencies**: Works offline, no build step required
+Each report is a single HTML file with no build step. Only the data and a short init script are inlined; styling and behavior are shared files:
+- **Inlined JSON**: `DATA` (the analysis) plus `CARDS`/`CARD_CIDS` lookups for guide links and copy-decklist ids
+- **Shared CSS**: `docs/assets/galaxy-report.css` (see Styling and Design)
+- **Shared JS**: `docs/assets/galaxy-report.js` (tab navigation, animated charts, toggle views) and `copy-deck.js` (copy-decklist buttons)
+- **Analytics**: third-party umami script
 
 **Report Sections:**
 - **Top Cards**: Bar chart showing card popularity across all winning decks
@@ -187,7 +187,7 @@ See `.claude/reference/etl-scripts.md` for detailed script usage, flags, and adj
 5. **Regenerate captain pages**: `make captains` — `make report` does not refresh them, so the new month won't appear on captain pages without this. Month rows there link to the new report only once it's published in `docs/reports/`.
 6. **Commit and push**: GitHub Pages will auto-deploy
 
-The root `docs/index.html` will automatically redirect to your new report.
+The landing page `docs/index.html` is maintained by hand: add a row for the new event and move its LATEST badge to it (step 6 of the `process-month` skill).
 
 ## Styling and Design
 
@@ -197,7 +197,9 @@ Reports use a consistent dark theme:
 - **Typography**: Playfair Display (headers), IBM Plex Mono (data), IBM Plex Sans (body)
 - **Color coding**: Each archetype has a unique color (gold, pink, purple, blue, green, gray)
 
-Modifications to report styling should be made in `render_report.py`'s HTML template.
+Report styling lives in `docs/assets/`, not in `render_report.py`'s HTML template: `galaxy-report.css` is shared by reports, the leaderboard and captain pages, and `captains.css` is layered on for captain pages. A change there affects every published page at once.
+
+Pages link these files as `?v=<ASSET_VERSION>`, which is baked in at render time. After changing a shared CSS/JS file, bump `ASSET_VERSION` in the `etl/scripts/render_*.py` files that define it, then re-render the pages that should pick up the change.
 
 ## Skills
 

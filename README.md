@@ -2,6 +2,28 @@
 
 Meta analysis reports for "Once Upon a Galaxy" tournaments
 
+**Live site:** https://www.galaxy-stats.com
+
+## What is Galaxy Stats?
+
+Galaxy Stats processes public tournament results from galaxy.fun into meta analysis reports for Once Upon a Galaxy (OUAG). It analyzes the winning decklists of gauntlet finishers to uncover:
+
+- **Card popularity** across the meta
+- **Curated card archetypes**, informed by clustering which cards appear together in winning decks and kept stable across events so monthly reports stay comparable
+- **Captain synergies**: *lift* compares how often a card appears with a captain against how often it appears overall (2.0× means twice as often), revealing each captain's signature cards
+- **Best 12 picks**: the 12 most common cards across a captain's winning decks
+
+Names and decklists are shown exactly as galaxy.fun publishes them.
+
+| Page | What it shows |
+|---|---|
+| **Monthly reports** (`/reports/<event-id>/`) | Top Cards, Card Archetypes, and per-captain Best 12, Decklists and Signature Cards views |
+| **Captain pages** (`/captains/`) | A tier-list index, plus one page per captain with its best cards, Best 12 and decklists across all events, filterable by month |
+| **Leaderboard** (`/leaderboard/`) | Player win totals, streaks and records across all events |
+| **About** (`/about.html`) | The methodology above in more detail |
+
+The site is static HTML served by GitHub Pages with no build step; a Python ETL pipeline generates the pages (see [Architecture](#architecture)).
+
 ## Quick Start
 
 ```bash
@@ -9,13 +31,13 @@ Meta analysis reports for "Once Upon a Galaxy" tournaments
 make install
 
 # Download event HTML from galaxy.fun and save to etl/context/
-# Then generate full report (all 5 steps: parse → analyze → render → copy → update)
+# Then generate full report (all 6 steps: parse → analyze → finalize → render → copy → sitemap)
 make report HTML_FILE=context/2026-03.html EVENT_ID=2026-03
 ```
 
 ## Architecture
 
-Galaxy Stats generates standalone HTML reports through a **6-stage ETL pipeline**:
+Galaxy Stats generates static HTML reports through a **6-stage ETL pipeline**:
 
 ```mermaid
 flowchart LR
@@ -24,7 +46,7 @@ flowchart LR
     C --> D[Stage 3: Finalize<br/>apply archetype overrides]
     D --> E[Stage 4: Render<br/>generate HTML report]
     E --> F[Stage 5: Copy<br/>to docs/ folder]
-    F --> G[Stage 6: Update<br/>redirect to latest]
+    F --> G[Stage 6: Sitemap<br/>regenerate docs/sitemap.xml]
     G --> H[GitHub Pages]
 ```
 
@@ -34,12 +56,14 @@ flowchart LR
 galaxy-stats/
 ├── etl/                    # Python ETL pipeline
 │   ├── scripts/
-│   │   ├── parse_event.py      # Step 1: Parse HTML → JSON
-│   │   ├── analyze_event.py    # Step 2: Analyze JSON (clustering, lift, best12)
-│   │   └── render_report.py    # Step 3: Render HTML from analysis
+│   │   ├── parse_event.py        # Step 1: Parse HTML → JSON
+│   │   ├── analyze_event.py      # Step 2: Analyze JSON (clustering, lift, best12)
+│   │   ├── finalize_analysis.py  # Step 3: Apply archetype overrides
+│   │   └── render_report.py      # Step 4: Render HTML from analysis
+│   ├── config/                # Archetype overrides (archetypes.json)
 │   ├── context/               # Source HTML files from galaxy.fun
 │   └── dist/                  # Intermediate analysis + final report
-├── docs/                   # Static HTML reports (served by GitHub Pages)
+├── docs/                   # Static site: reports, captain pages, leaderboard (served by GitHub Pages)
 └── Makefile               # Build automation
 ```
 
@@ -55,13 +79,15 @@ This runs:
 1. **Parse** → Extracts players, captains, decks from event HTML
 2. **Analyze** → Calculates clusters, lift, and best12 per captain
 3. **Finalize** → Applies archetype overrides from config (optional: use `make report-auto` to skip)
-4. **Render** → Generates standalone HTML report
+4. **Render** → Generates the HTML report (CSS/JS are linked from `docs/assets/`)
 5. **Copy** → Moves report to `docs/reports/<event-id>/`
-6. **Update** → Updates root `docs/index.html` redirect
+6. **Sitemap** → Regenerates `docs/sitemap.xml`
 
 **Two workflow options:**
 - `make report` — Uses archetype overrides (recommended for production)
 - `make report-auto` — Skips overrides, uses auto-generated cluster labels
+
+The landing page `docs/index.html` is maintained by hand: add a row for the new event and move its LATEST badge to it.
 
 ### Individual Steps (for debugging)
 
@@ -71,7 +97,7 @@ make etl-analyze  EVENT_ID=2026-03
 make etl-finalize-with-overrides EVENT_ID=2026-03  # or: make etl-finalize (no overrides)
 make etl-render   EVENT_ID=2026-03
 make copy-report  EVENT_ID=2026-03
-make update-latest EVENT_ID=2026-03
+make generate-sitemap
 ```
 
 ## Development
@@ -100,16 +126,17 @@ uv add <package> --dev     # Development dependency
 cd etl
 uv run scripts/parse_event.py context/2026-03.html 2026-03
 uv run scripts/analyze_event.py 2026-03
+uv run scripts/finalize_analysis.py 2026-03 --override-config etl/config/archetypes.json
 uv run scripts/render_report.py 2026-03
 ```
 
 ## Report Structure
 
-Each report is a **single, self-contained HTML file** with:
-- **Embedded CSS**: Dark theme with custom typography (Playfair Display, IBM Plex)
-- **Embedded JSON**: Tournament data in a `DATA` constant
-- **Interactive JavaScript**: Tab navigation, animated charts, toggle views
-- **No external dependencies**: Works offline, no build step required
+Each report is a **single HTML file** with no build step. Only the data and a short init script are inlined; styling and behavior are shared files:
+- **Inlined JSON**: `DATA` (the analysis) plus `CARDS`/`CARD_CIDS` lookups for guide links and copy-decklist ids
+- **Shared CSS**: `docs/assets/galaxy-report.css` (dark theme, Playfair Display and IBM Plex via Google Fonts)
+- **Shared JS**: `docs/assets/galaxy-report.js` (tab navigation, animated charts, toggle views) and `copy-deck.js` (copy-decklist buttons)
+- **Analytics**: third-party umami script
 
 Report sections:
 - **Top Cards**: Bar chart showing card popularity across all winning decks
@@ -158,7 +185,7 @@ The `etl/config/archetypes.json` file defines **archetype overrides** that map c
 
 **When to edit:**
 - Before running `make report` for a new event
-- Review auto-generated clusters first (in `etl/dist/events/<event-id>-auto-analysis.json`)
+- Review auto-generated clusters first (in `etl/dist/events/<event-id>/auto-analysis.json`)
 - Add overrides for cards that should be in different archetypes
 
 ## Adding New Reports
@@ -169,7 +196,7 @@ The `etl/config/archetypes.json` file defines **archetype overrides** that map c
    - Or use `make report-auto` to skip overrides
 3. **Verify locally**: Open `docs/reports/2026-04/index.html` in browser
 4. **Review archetypes** (optional):
-   - Check auto-generated clusters in `etl/dist/events/2026-04-auto-analysis.json`
+   - Check auto-generated clusters in `etl/dist/events/2026-04/auto-analysis.json`
    - Update `etl/config/archetypes.json` if needed
    - Re-run: `make etl-finalize-with-overrides EVENT_ID=2026-04` → `make etl-render` → `make copy-report`
 5. **Commit and push**: GitHub Pages will auto-deploy
@@ -178,8 +205,8 @@ The `etl/config/archetypes.json` file defines **archetype overrides** that map c
 
 **Wrong HTML path error**: Use `HTML_FILE=context/2026-03.html` (relative to etl/), NOT `etl/context/2026-03.html`
 
-**Cluster names don't make sense**: Edit labels in `etl/dist/events/<event-id>-analysis.json` and re-run `make etl-render`
+**Cluster names don't make sense**: Edit labels in `etl/dist/events/<event-id>/analysis.json` and re-run `make etl-render`
 
-**Report renders with no CSS**: Check `render_report.py` template uses single braces `{` for CSS/JS
+**Report renders with no CSS**: Reports link `../../assets/` relative to `docs/reports/<event-id>/`, so the copy at `etl/dist/events/<event-id>/report.html` has no styling. Open `docs/reports/<event-id>/index.html` instead.
 
-**Wrong event data**: Delete `etl/dist/events/<event-id>-analysis.json` and re-run `make etl-analyze`
+**Wrong event data**: Delete `etl/dist/events/<event-id>/analysis.json` and re-run `make etl-analyze`

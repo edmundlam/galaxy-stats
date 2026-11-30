@@ -79,7 +79,7 @@ uv run scripts/finalize_analysis.py 2026-03 --override-config etl/config/archety
 
 ## render_report.py (Stage 4)
 
-**Purpose:** Generate standalone HTML report
+**Purpose:** Render one event's HTML report from its analysis
 
 ```bash
 # From repo root
@@ -90,9 +90,9 @@ uv run scripts/render_report.py 2026-03
 ```
 
 **Generates:**
-- Self-contained HTML with embedded CSS/JS/data
-- Dark theme styling
-- Interactive charts and tab navigation
+- HTML with the analysis inlined as JSON; CSS/JS are linked from `docs/assets/`
+- Dark theme from the shared `docs/assets/galaxy-report.css`
+- Interactive charts and tab navigation from the shared `docs/assets/galaxy-report.js`
 - SEO meta tags (title, description, canonical)
 
 **Output:** `etl/dist/events/<event-id>/report.html`
