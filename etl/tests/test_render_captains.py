@@ -20,6 +20,7 @@ from scripts.render_captains import (
 
 REPO = Path(__file__).resolve().parents[2]
 DIST = REPO / "etl" / "dist"
+CAPTAINS_CSS = (REPO / "docs" / "assets" / "captains.css").read_text(encoding="utf-8")
 
 
 @pytest.fixture()
@@ -273,7 +274,7 @@ def test_captain_page_breadcrumb_includes_all_captains(events_dir, captains_file
     assert (
         'Meta Analysis</a><span class="crumb-sep"> · </span><a href="../" class="event-label">All Captains</a>' in html
     )
-    assert ".crumb-sep" in html, "separator span needs event-label typography so both dots space identically"
+    assert ".crumb-sep" in CAPTAINS_CSS, "separator span needs event-label typography so both dots space identically"
 
 
 def test_captain_page_omits_subtitle(events_dir, captains_file):
@@ -309,13 +310,14 @@ def test_captain_page_has_no_raw_json_section(events_dir, captains_file):
         assert "Raw JSON" not in html
 
 
-def test_pages_style_anchor_links_with_accent(events_dir, captains_file):
+def test_pages_use_shared_captains_css(events_dir, captains_file):
+    """CSS lives in docs/assets/captains.css; pages carry no inline <style>."""
     caps = aggregate_captains(events_dir, captains_file)
-    for html in (
-        render_index_page(caps, "https://example.com"),
-        render_captain_page(caps["galileo-galilei"], "https://example.com"),
-    ):
-        assert "a { color:var(--accent)" in html
+    index = render_index_page(caps, "https://example.com")
+    page = render_captain_page(caps["galileo-galilei"], "https://example.com")
+    assert f'<link rel="stylesheet" href="../assets/captains.css?v={ASSET_VERSION}">' in index
+    assert f'<link rel="stylesheet" href="../../assets/captains.css?v={ASSET_VERSION}">' in page
+    assert "<style>" not in index and "<style>" not in page
 
 
 def test_index_links_every_captain(events_dir, captains_file):
@@ -564,7 +566,7 @@ def test_section_titles_are_h2(events_dir, captains_file):
     assert '<h2 class="section-title">Best Cards</h2>' in html
     assert "Decklists</h2>" in html
     assert '<div class="section-title">' not in html
-    assert "h2.section-title" in html, "h2 default margins must be reset so the look is unchanged"
+    assert "h2.section-title" in CAPTAINS_CSS, "h2 default margins must be reset so the look is unchanged"
 
 
 def test_header_links_use_canonical_directory_urls(events_dir, captains_file):
@@ -581,7 +583,8 @@ def test_header_links_use_canonical_directory_urls(events_dir, captains_file):
 def test_portrait_reserves_layout_space(events_dir, captains_file):
     caps = aggregate_captains(events_dir, captains_file)
     html = render_captain_page(caps["galileo-galilei"], "https://example.com", image="galileo_galilei__300.webp")
-    assert "aspect-ratio:300/453" in html, "all portraits are 300x453; reserving the ratio avoids layout shift"
+    assert 'class="captain-portrait"' in html
+    assert "aspect-ratio:300/453" in CAPTAINS_CSS, "all portraits are 300x453; reserving the ratio avoids layout shift"
 
 
 def test_deck_pills_stay_plain_even_with_slugs_known(events_dir, captains_file):
