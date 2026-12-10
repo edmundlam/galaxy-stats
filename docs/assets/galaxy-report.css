@@ -34,6 +34,18 @@
   nav button:hover { color:var(--text); }
   nav button.active { color:var(--accent); border-bottom-color:var(--accent); }
 
+  /* SITE NAV */
+  .site-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 24px; background:var(--surface); border-bottom:1px solid var(--border); padding:0 40px; overflow:visible; }
+  .site-nav a { font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; text-decoration:none; white-space:nowrap; }
+  .site-brand { letter-spacing:3px; color:var(--accent); padding:19px 0; }
+  .site-tabs { display:flex; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .site-tabs::-webkit-scrollbar { display:none; }
+  .site-tabs a { letter-spacing:2px; color:var(--muted); padding:19px 20px; border-bottom:2px solid transparent; transition:color 0.2s; }
+  .site-tabs a:hover { color:var(--text); }
+  .site-tabs a.active { color:var(--accent); border-bottom-color:var(--accent); }
+  @media(max-width:700px){ .site-nav { padding:0 16px; } .site-tabs a { padding:14px 12px; } .site-brand { padding:14px 0 0; } }
+  /* END SITE NAV */
+
   /* MAIN */
   main { padding:40px; max-width:1400px; }
   .section { display:none; }
