@@ -79,10 +79,11 @@
   .site-brand { letter-spacing:3px; color:var(--accent); padding:19px 0; }
   .site-tabs { display:flex; max-width:100%; overflow-x:auto; scrollbar-width:none; }
   .site-tabs::-webkit-scrollbar { display:none; }
-  .site-tabs a { letter-spacing:2px; color:var(--muted); padding:19px 20px; border-bottom:2px solid transparent; transition:color 0.2s; }
+  .site-tabs a { letter-spacing:2px; color:#838693; padding:19px 20px; border-bottom:2px solid transparent; transition:color 0.2s; }
   .site-tabs a:hover { color:var(--text); }
+  .site-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
   .site-tabs a.active { color:var(--accent); border-bottom-color:var(--accent); }
-  @media(max-width:700px){ .site-nav { padding:0 16px; } .site-tabs a { padding:14px 12px; } .site-brand { padding:14px 0 0; } }
+  @media(max-width:700px){ .site-nav { padding:0 16px; } .site-tabs a { padding:14px 7px; letter-spacing:1px; } .site-brand { padding:14px 0 0; } }
   /* END SITE NAV */
 </style>
 </head>
