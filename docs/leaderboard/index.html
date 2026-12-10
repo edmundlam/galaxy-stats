@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://www.galaxy-stats.com/leaderboard/">
 <meta name="twitter:card" content="summary">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/galaxy-report.css?v=11">
+<link rel="stylesheet" href="../assets/galaxy-report.css?v=12">
 <style>
   main { max-width:1200px; }
   nav a { color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:2px;
@@ -61,17 +61,21 @@
 <script defer src="https://umami-taupe-gamma.vercel.app/script.js" data-website-id="9d92bc0f-3019-480b-b295-2e79921d2792" data-domains="www.galaxy-stats.com"></script>
 </head>
 <body>
+<nav aria-label="Site" class="site-nav">
+  <a href="../" class="site-brand">Once Upon A Galaxy · Meta</a>
+  <div class="site-tabs">
+    <a href="../">Reports</a>
+    <a href="../leaderboard/" class="active" aria-current="page">Leaderboard</a>
+    <a href="../captains/">Captains</a>
+    <a href="../about.html">About</a>
+  </div>
+</nav>
 <header>
   <a href="../" class="event-label">Once Upon A Galaxy · Meta Analysis</a>
   <h1>Leaderboard</h1>
   <div class="subtitle">Win totals, streaks, and records.</div>
   <div class="stats-row"><div class="stat-item"><div class="stat-value">2093</div><div class="stat-label">Players tracked</div></div><div class="stat-item"><div class="stat-value">10</div><div class="stat-label">Events</div></div><div class="stat-item"><div class="stat-value">9</div><div class="stat-label">Longest streak</div></div><div class="stat-item"><div class="stat-value">26%</div><div class="stat-label">Win again</div></div></div>
 </header>
-<nav>
-  <a href="./" class="active">Leaderboard</a>
-  <a href="../captains/">Captains</a>
-  <a href="../about.html">About</a>
-</nav>
 <main>
   <div class="section active">
     <div class="grid">
