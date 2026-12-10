@@ -369,7 +369,8 @@ def test_page_nav_links_existing_pages_only(page):
 
 
 def test_page_leaderboard_link_is_active_in_nav(page):
-    assert '<a href="./" class="active"' in page
+    assert '<a href="../leaderboard/" class="active" aria-current="page">Leaderboard</a>' in page
+    assert page.count("site-nav") == 1
 
 
 # --- Site wiring ---

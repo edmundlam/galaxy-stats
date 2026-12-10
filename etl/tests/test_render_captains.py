@@ -17,6 +17,7 @@ from scripts.render_captains import (
     render_index_page,
     slug_to_dash,
 )
+from scripts.site_nav import render_site_nav
 
 REPO = Path(__file__).resolve().parents[2]
 DIST = REPO / "etl" / "dist"
@@ -1021,3 +1022,18 @@ def test_empty_page_omits_builder_ui(events_dir, captains_file):
     body = html.split("<body>", 1)[1]
     for marker in ("best12-sec", "best12-toolbar", "best12-bar", "best12-chip"):
         assert marker not in body
+
+
+def test_index_page_has_site_nav_with_captains_active(events_dir, captains_file):
+    caps = aggregate_captains(events_dir, captains_file)
+    html = render_index_page(caps, "https://example.com/galaxy-stats")
+    assert render_site_nav("captains", "../") in html
+    assert html.index("site-nav") < html.index("<header>")
+
+
+def test_captain_page_has_site_nav_with_captains_active_and_keeps_breadcrumb(events_dir, captains_file):
+    caps = aggregate_captains(events_dir, captains_file)
+    html = render_captain_page(caps["loki"], "https://example.com/galaxy-stats")
+    assert render_site_nav("captains", "../../") in html
+    assert html.index("site-nav") < html.index("<header>")
+    assert '<a href="../" class="event-label">All Captains</a>' in html
