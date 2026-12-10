@@ -25,7 +25,7 @@ except ImportError:  # run directly via make: sys.path[0] is scripts/
     from site_nav import render_site_nav
 
 BASE_URL = "https://www.galaxy-stats.com"
-ASSET_VERSION = "12"
+ASSET_VERSION = "13"
 FONTS_HREF = (
     "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900"
     "&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
@@ -41,11 +41,6 @@ LOYALTY_MIN = 3
 # overlays, the win-history grid and the record rows.
 EXTRA_CSS = """
   main { max-width:1200px; }
-  nav a { color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:2px;
-          text-transform:uppercase; padding:16px 20px; border-bottom:2px solid transparent;
-          white-space:nowrap; text-decoration:none; }
-  nav a:hover { color:var(--text); }
-  nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:18px; }
   .cluster-card h2 { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; margin-bottom:4px; }
   .card-desc { font-size:13px; color:var(--muted); margin-bottom:16px; line-height:1.6; }

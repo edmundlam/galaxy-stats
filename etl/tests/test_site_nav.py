@@ -56,3 +56,9 @@ def test_handwritten_page_embeds_helper_output(page, active):
 def test_handwritten_page_inlines_shared_nav_css(page):
     shared = NAV_CSS.search((DOCS / "assets" / "galaxy-report.css").read_text(encoding="utf-8")).group(0)
     assert shared in (DOCS / page).read_text(encoding="utf-8")
+
+
+def test_shared_css_has_focus_ring_and_accessible_tab_colour():
+    css = NAV_CSS.search((DOCS / "assets" / "galaxy-report.css").read_text(encoding="utf-8")).group(0)
+    assert ".site-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }" in css
+    assert "color:#838693" in css

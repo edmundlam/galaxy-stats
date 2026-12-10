@@ -44,3 +44,7 @@ def test_report_without_cids_embeds_undefined_const(monkeypatch):
 def test_report_loads_copy_deck_script_with_page_attr():
     html = render_report("2026-11", DIST / "events")
     assert re.search(r'<script src="\.\./\.\./assets/copy-deck\.js\?v=\d+" data-page="report"></script>', html)
+
+
+def test_report_has_no_site_nav():
+    assert "site-nav" not in render_report("2026-11", DIST / "events")

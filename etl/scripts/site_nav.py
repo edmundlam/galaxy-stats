@@ -15,7 +15,7 @@ def render_site_nav(active: str, root: str) -> str:
     home = root or "./"
     links = []
     for key, label, path in TABS:
-        href = home if key == "reports" else f"{root}{path}"
+        href = f"{root}{path}" or "./"
         current = ' class="active" aria-current="page"' if key == active else ""
         links.append(f'    <a href="{href}"{current}>{label}</a>')
     return (
