@@ -272,10 +272,10 @@ def test_captain_page_breadcrumb_includes_all_captains(events_dir, captains_file
     """'All Captains' lives in the breadcrumb line, not the subtitle."""
     caps = aggregate_captains(events_dir, captains_file)
     html = render_captain_page(caps["galileo-galilei"], "https://example.com")
-    assert (
-        'Meta Analysis</a><span class="crumb-sep"> · </span><a href="../" class="event-label">All Captains</a>' in html
-    )
-    assert ".crumb-sep" in CAPTAINS_CSS, "separator span needs event-label typography so both dots space identically"
+    assert '<a href="../" class="event-label">All Captains</a>' in html
+    assert "Meta Analysis" not in html
+    assert "crumb-sep" not in html
+    assert ".crumb-sep" not in CAPTAINS_CSS
 
 
 def test_captain_page_omits_subtitle(events_dir, captains_file):
@@ -574,8 +574,8 @@ def test_header_links_use_canonical_directory_urls(events_dir, captains_file):
     caps = aggregate_captains(events_dir, captains_file)
     page = render_captain_page(caps["galileo-galilei"], "https://example.com")
     index = render_index_page(caps, "https://example.com")
-    assert '<a href="../../" class="event-label">' in page
-    assert '<a href="../" class="event-label">' in index
+    assert '<a href="../" class="event-label">All Captains</a>' in page
+    assert "event-label" not in index
     for html in (page, index):
         assert 'href="../index.html"' not in html
         assert 'href="../../index.html"' not in html
@@ -1037,3 +1037,10 @@ def test_captain_page_has_site_nav_with_captains_active_and_keeps_breadcrumb(eve
     assert render_site_nav("captains", "../../") in html
     assert html.index("site-nav") < html.index("<header>")
     assert '<a href="../" class="event-label">All Captains</a>' in html
+
+
+def test_captains_index_has_no_brand_eyebrow(events_dir, captains_file):
+    caps = aggregate_captains(events_dir, captains_file)
+    html = render_index_page(caps, "https://example.com")
+    assert "Meta Analysis</a>" not in html
+    assert "<h1>Captain Tier List</h1>" in html

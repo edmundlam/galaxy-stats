@@ -20,6 +20,6 @@ def render_site_nav(active: str, root: str) -> str:
         links.append(f'    <a href="{href}"{current}>{label}</a>')
     return (
         '<nav aria-label="Site" class="site-nav">\n'
-        f'  <a href="{home}" class="site-brand">Once Upon A Galaxy · Meta</a>\n'
+        f'  <a href="{home}" class="site-brand">Galaxy Stats</a>\n'
         '  <div class="site-tabs">\n' + "\n".join(links) + "\n  </div>\n</nav>"
     )

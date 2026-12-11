@@ -62,3 +62,13 @@ def test_shared_css_has_focus_ring_and_accessible_tab_colour():
     css = NAV_CSS.search((DOCS / "assets" / "galaxy-report.css").read_text(encoding="utf-8")).group(0)
     assert ".site-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }" in css
     assert "color:#838693" in css
+
+
+def test_brand_reads_galaxy_stats():
+    assert '<a href="../" class="site-brand">Galaxy Stats</a>' in render_site_nav("about", "../")
+
+
+@pytest.mark.parametrize("page", ["about.html", "index.html"])
+def test_handwritten_pages_have_no_brand_eyebrow(page):
+    html = (DOCS / page).read_text(encoding="utf-8")
+    assert "event-label" not in html

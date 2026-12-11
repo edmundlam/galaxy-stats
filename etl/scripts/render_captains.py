@@ -477,7 +477,7 @@ def render_captain_page(
     )
 
     header_body = """
-    <a href="../../" class="event-label">Once Upon A Galaxy · Meta Analysis</a><span class="crumb-sep"> · </span><a href="../" class="event-label">All Captains</a>"""
+    <a href="../" class="event-label">All Captains</a>"""
     rules = captain.get("rules")
     rules_line = f'\n    <div class="rules-line">{escape(rules).replace("\n", "<br>")}</div>' if rules else ""
     title_cols = f"""
@@ -632,7 +632,6 @@ def render_index_page(captains: dict[str, dict], base_url: str) -> str:
 <body>
 {render_site_nav("captains", "../")}
 <header>
-  <a href="../" class="event-label">Once Upon A Galaxy · Meta Analysis</a>
   <h1>Captain Tier List</h1>
   <div class="subtitle">Best Once Upon a Galaxy (OUAG) captains ranked by winning decks · click a column to sort</div>
 </header>

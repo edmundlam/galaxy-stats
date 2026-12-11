@@ -466,7 +466,6 @@ def render_page(embed: dict, base_url: str) -> str:
 <body>
 {render_site_nav("leaderboard", "../")}
 <header>
-  <a href="../" class="event-label">Once Upon A Galaxy · Meta Analysis</a>
   <h1>Leaderboard</h1>
   <div class="subtitle">Win totals, streaks, and records.</div>
   <div class="stats-row">{stats_row}</div>

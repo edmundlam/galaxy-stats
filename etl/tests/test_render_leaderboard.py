@@ -390,3 +390,9 @@ def test_generated_page_exists_with_four_cards():
     html = page.read_text(encoding="utf-8")
     for title in ("Most wins", "Longest streaks", "Active streaks", "Records"):
         assert f"<h2>{title}</h2>" in html
+
+
+def test_page_has_no_brand_eyebrow_above_h1(page):
+    assert "Meta Analysis</a>" not in page
+    assert "event-label" not in page
+    assert "<h1>Leaderboard</h1>" in page
