@@ -28,8 +28,6 @@
   .header-cols { display:flex; align-items:center; gap:32px; }
   .rules-line { font-family:'IBM Plex Sans',sans-serif; font-style:italic; font-size:15px;
                 color:var(--accent); margin-top:10px; max-width:60ch; }
-  .crumb-sep { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:3px;
-               text-transform:uppercase; color:var(--accent); }
   .rules-line::before { content:"“"; }
   .rules-line::after { content:"”"; }
   .captain-portrait { width:130px; height:auto; flex:none; aspect-ratio:300/453;
