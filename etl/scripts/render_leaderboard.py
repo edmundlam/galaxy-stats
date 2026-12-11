@@ -19,8 +19,13 @@ import sys
 from html import escape
 from pathlib import Path
 
+try:  # imported as a package module (pytest)
+    from scripts.site_nav import render_site_nav
+except ImportError:  # run directly via make: sys.path[0] is scripts/
+    from site_nav import render_site_nav
+
 BASE_URL = "https://www.galaxy-stats.com"
-ASSET_VERSION = "11"
+ASSET_VERSION = "13"
 FONTS_HREF = (
     "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900"
     "&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
@@ -36,11 +41,6 @@ LOYALTY_MIN = 3
 # overlays, the win-history grid and the record rows.
 EXTRA_CSS = """
   main { max-width:1200px; }
-  nav a { color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:2px;
-          text-transform:uppercase; padding:16px 20px; border-bottom:2px solid transparent;
-          white-space:nowrap; text-decoration:none; }
-  nav a:hover { color:var(--text); }
-  nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:18px; }
   .cluster-card h2 { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; margin-bottom:4px; }
   .card-desc { font-size:13px; color:var(--muted); margin-bottom:16px; line-height:1.6; }
@@ -464,17 +464,12 @@ def render_page(embed: dict, base_url: str) -> str:
 {head}
 </head>
 <body>
+{render_site_nav("leaderboard", "../")}
 <header>
-  <a href="../" class="event-label">Once Upon A Galaxy · Meta Analysis</a>
   <h1>Leaderboard</h1>
   <div class="subtitle">Win totals, streaks, and records.</div>
   <div class="stats-row">{stats_row}</div>
 </header>
-<nav>
-  <a href="./" class="active">Leaderboard</a>
-  <a href="../captains/">Captains</a>
-  <a href="../about.html">About</a>
-</nav>
 <main>
   <div class="section active">
     <div class="grid">

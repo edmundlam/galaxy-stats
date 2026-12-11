@@ -16,8 +16,13 @@ import sys
 from html import escape
 from pathlib import Path
 
+try:  # imported as a package module (pytest)
+    from scripts.site_nav import render_site_nav
+except ImportError:  # run directly via make: sys.path[0] is scripts/
+    from site_nav import render_site_nav
+
 BASE_URL = "https://www.galaxy-stats.com"
-ASSET_VERSION = "11"
+ASSET_VERSION = "13"
 FONTS_HREF = (
     "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900"
     "&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
@@ -472,7 +477,7 @@ def render_captain_page(
     )
 
     header_body = """
-    <a href="../../" class="event-label">Once Upon A Galaxy · Meta Analysis</a><span class="crumb-sep"> · </span><a href="../" class="event-label">All Captains</a>"""
+    <a href="../" class="event-label">All Captains</a>"""
     rules = captain.get("rules")
     rules_line = f'\n    <div class="rules-line">{escape(rules).replace("\n", "<br>")}</div>' if rules else ""
     title_cols = f"""
@@ -578,6 +583,7 @@ def render_captain_page(
 {head}
 </head>
 <body>
+{render_site_nav("captains", "../../")}
 <header>{header}</header>
 {body}
 <script type="application/json" id="captain-data">{payload}</script>
@@ -624,8 +630,8 @@ def render_index_page(captains: dict[str, dict], base_url: str) -> str:
 {head}
 </head>
 <body>
+{render_site_nav("captains", "../")}
 <header>
-  <a href="../" class="event-label">Once Upon A Galaxy · Meta Analysis</a>
   <h1>Captain Tier List</h1>
   <div class="subtitle">Best Once Upon a Galaxy (OUAG) captains ranked by winning decks · click a column to sort</div>
 </header>

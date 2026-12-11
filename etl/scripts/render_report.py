@@ -24,7 +24,7 @@ except ImportError:  # run directly via make: sys.path[0] is scripts/
     from render_captains import build_card_cids, deck_used_slugs
 
 # Asset version for cache busting - increment when CSS/JS changes
-ASSET_VERSION = "11"
+ASSET_VERSION = "13"
 
 OG_IMAGE_BASE_URL = "https://www.galaxy-stats.com"
 

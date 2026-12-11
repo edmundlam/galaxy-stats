@@ -8,6 +8,7 @@ import pytest
 
 from scripts.generate_sitemap import generate_sitemap
 from scripts.render_leaderboard import (
+    EXTRA_CSS,
     build_event_list,
     compute_leaderboard,
     load_events,
@@ -362,14 +363,13 @@ def test_page_meta_canonical_and_shared_assets(page):
     assert '<link rel="stylesheet" href="../assets/galaxy-report.css?v=' in page
 
 
-def test_page_nav_links_existing_pages_only(page):
-    assert '<a href="../captains/"' in page
-    assert '<a href="../about.html"' in page
-    assert "decklists" not in page.lower(), "the decklists page does not exist yet"
+def test_extra_css_has_no_generic_nav_link_rules():
+    assert not re.search(r"(^|\s)nav a\b", EXTRA_CSS), "generic `nav a` rules bleed into .site-nav"
 
 
 def test_page_leaderboard_link_is_active_in_nav(page):
-    assert '<a href="./" class="active"' in page
+    assert '<a href="../leaderboard/" class="active" aria-current="page">Leaderboard</a>' in page
+    assert page.count("site-nav") == 1
 
 
 # --- Site wiring ---
@@ -390,3 +390,9 @@ def test_generated_page_exists_with_four_cards():
     html = page.read_text(encoding="utf-8")
     for title in ("Most wins", "Longest streaks", "Active streaks", "Records"):
         assert f"<h2>{title}</h2>" in html
+
+
+def test_page_has_no_brand_eyebrow_above_h1(page):
+    assert "Meta Analysis</a>" not in page
+    assert "event-label" not in page
+    assert "<h1>Leaderboard</h1>" in page

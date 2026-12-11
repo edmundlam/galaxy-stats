@@ -33,7 +33,6 @@
   /* HEADER */
   header { padding:48px 40px 36px; border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
   header::before { content:''; position:absolute; top:-60px; right:-60px; width:360px; height:360px; background:radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 70%); pointer-events:none; }
-  .event-label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
   h1 { font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,52px); font-weight:900; line-height:1.1; letter-spacing:-1px; }
   .subtitle { margin-top:12px; color:var(--muted); font-size:14px; font-family:'IBM Plex Mono',monospace; }
 
@@ -72,12 +71,33 @@
     header{padding-top:32px;}
     .back-link{margin-left:16px;margin-right:16px;}
   }
+
+  /* SITE NAV */
+  .site-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 24px; background:var(--surface); border-bottom:1px solid var(--border); padding:0 40px; overflow:visible; }
+  .site-nav a { font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; text-decoration:none; white-space:nowrap; }
+  .site-brand { letter-spacing:3px; color:var(--accent); padding:19px 0; }
+  .site-tabs { display:flex; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .site-tabs::-webkit-scrollbar { display:none; }
+  .site-tabs a { letter-spacing:2px; color:#838693; padding:19px 20px; border-bottom:2px solid transparent; transition:color 0.2s; }
+  .site-tabs a:hover { color:var(--text); }
+  .site-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .site-tabs a.active { color:var(--accent); border-bottom-color:var(--accent); }
+  @media(max-width:700px){ .site-nav { padding:0 16px; } .site-tabs a { padding:14px 7px; letter-spacing:1px; } .site-brand { padding:14px 0 0; } }
+  /* END SITE NAV */
 </style>
 </head>
 <body>
+<nav aria-label="Site" class="site-nav">
+  <a href="./" class="site-brand">Galaxy Stats</a>
+  <div class="site-tabs">
+    <a href="./">Reports</a>
+    <a href="leaderboard/">Leaderboard</a>
+    <a href="captains/">Captains</a>
+    <a href="about.html" class="active" aria-current="page">About</a>
+  </div>
+</nav>
 
 <header>
-  <div class="event-label">Galaxy Stats</div>
   <h1>About</h1>
   <div class="subtitle">Meta analysis reports for "Once Upon A Galaxy" tournaments</div>
 </header>
