@@ -13,6 +13,17 @@ The user will provide:
 
 ## Process
 
+### Step 0: Fetch the event page
+
+Results go up at `https://galaxy.fun/events/monthly-{YYYYMM}/` (e.g. `monthly-202612` for `2026-12`). The page lists one deck per champion and says "N players were crowned as champions!". A plain curl save parses the same as a browser save:
+
+```bash
+curl -sL -A "Mozilla/5.0" https://galaxy.fun/events/monthly-{YYYYMM}/ -o etl/context/{EVENT_ID}.html
+grep -o '[0-9]* players were crowned' etl/context/{EVENT_ID}.html
+```
+
+If the page has no "crowned" line, the results aren't posted yet. `etl/context/` is git-ignored.
+
 ### Step 1: Generate the report
 
 Run the full report generation pipeline from the repository root:
@@ -22,6 +33,8 @@ make report HTML_FILE=context/{EVENT_ID}.html EVENT_ID={EVENT_ID}
 ```
 
 If the user doesn't provide HTML_FILE, assume `context/{EVENT_ID}.html`.
+
+Compare `Total players` in the finalize summary with the page's "crowned" count from Step 0. A one-player gap has happened before when a champion's deck was missing on galaxy.fun (2026-09: 203 on the page, 202 parsed; 2026-11: 349 and 348). Report any gap to the user.
 
 ### Step 2: Report new uncategorized cards
 
@@ -72,7 +85,14 @@ make captains
 make leaderboard
 ```
 
-`make captains` scrapes rules text for new captains from guide.galaxy.fun first (via `etl-scrape-captain-rules`), so new captains get their rules text automatically.
+`make captains` first scrapes card ids and captain rules from guide.galaxy.fun (`etl-scrape-cards`, `etl-scrape-captain-rules`), so new cards and captains get their ids and rules text automatically.
+
+Stored rules text is never overwritten by default. If `make captains` prints `⚠ Kept stored text for N changed captain(s): ...`, a balance patch changed those captains. Confirm against the patch notes at https://galaxy.fun/articles/tags/patch-notes/, then refresh and re-render:
+
+```bash
+make etl-scrape-captain-rules REFRESH=1
+make etl-render-captains
+```
 
 ### Step 5: Extract stats for index.html
 
@@ -193,12 +213,57 @@ The new row should follow this format (desktop):
 - Use `.report-card-m` instead of `.report-row`
 - Structure: `.card-m-title`, `.card-m-date`, `.card-m-nums`, `.card-m-picks`, `.card-m-footer`
 
-### Step 7: Verify
+### Step 7: Make the social preview image
+
+Reddit and Discord link cards use `docs/assets/og-image-{EVENT_ID}.png` when it exists, or else the generic site image. The image is a screenshot of the report's Card Archetypes tab: the heading, the description and the archetype bar chart, at 2× scale. Serve `docs/` with the `verify` skill (`.claude/skills/verify/scripts/verify.sh serve`), then run this with the Playwright MCP `browser_run_code_unsafe` tool:
+
+```js
+async (page) => {
+  const ctx = await page.context().browser().newContext({ deviceScaleFactor: 2, viewport: { width: 520, height: 1200 } });
+  const p = await ctx.newPage();
+  await p.goto('http://127.0.0.1:8765/reports/{EVENT_ID}/');
+  await p.getByRole('button', { name: 'Card Archetypes' }).click();
+  await p.waitForTimeout(1500); // bars animate in
+  const b = await p.evaluate(() => {
+    const t = document.querySelector('#clusters .section-title').getBoundingClientRect();
+    const c = document.querySelector('#archetypes-chart-container').getBoundingClientRect();
+    return { x: t.left, y: t.top + scrollY, right: c.right, bottom: c.bottom + scrollY, vw: document.documentElement.clientWidth };
+  });
+  const x = Math.max(0, b.x - 11);
+  await p.screenshot({
+    path: '<absolute repo path>/docs/assets/og-image-{EVENT_ID}.png',
+    clip: { x, y: b.y - 8, width: Math.min(b.vw, b.right + 11) - x, height: b.bottom - b.y + 26 },
+  });
+  await ctx.close();
+}
+```
+
+Look at the image, then re-render so the report's `og:image` tags pick it up (the width and height are read from the PNG):
+
+```bash
+make etl-render EVENT_ID={EVENT_ID} && make copy-report EVENT_ID={EVENT_ID}
+grep -o 'og:image" content="[^"]*"' docs/reports/{EVENT_ID}/index.html   # expect og-image-{EVENT_ID}.png
+```
+
+Stop the server with `verify.sh stop` afterwards.
+
+### Step 8: Verify
 
 ```bash
 grep -c "latest-badge" docs/index.html                  # expect 3: CSS rule + desktop + mobile badges
 grep -q "{PLAYERS}" docs/reports/{EVENT_ID}/index.html && echo "report ok"
 grep -q "{EVENT_ID}" docs/captains/index.html && echo "captains ok"
+```
+
+Then use the `verify` skill to check the pages in a browser, starting with the Event report recipe.
+
+### Step 9: Commit, publish, and check the deploy
+
+Do this step only when the user asks. They usually review the changes before anything is committed or pushed. Commit on master as `feat :: add {Month} {Year} monthly report`, with a body listing the player, captain and card counts, the LATEST badge move, and any fetched captain art. Publish with `/publish-it`. GitHub Pages serves the `staging` branch's `/docs`, and the deploy takes about a minute. Then confirm it is live:
+
+```bash
+.claude/skills/verify/scripts/verify.sh doctor live
+.claude/skills/verify/scripts/verify.sh check live /reports/{EVENT_ID}/ /captains/
 ```
 
 ## Output
@@ -208,6 +273,8 @@ Confirm completion with:
 - New uncategorized cards listed (for categorization)
 - Captain art fetched (if any) + captain pages regenerated
 - Index.html updated with new row
+- Preview image made (`docs/assets/og-image-{EVENT_ID}.png`)
+- Player count compared with the galaxy.fun page
 - Stats summary for the new event
 
 ## Example

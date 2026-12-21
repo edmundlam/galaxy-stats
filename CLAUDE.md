@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Galaxy Stats generates static HTML reports for "Once Upon a Galaxy" tournament statistics. The project consists of:
 - **Python ETL**: Parses event HTML from galaxy.fun into interactive HTML reports
 - **Static HTML**: No build step; reports link shared CSS/JS from `docs/assets/` (see Report Structure)
-- **GitHub Pages**: Serves the `docs/` folder directly
+- **GitHub Pages**: Serves the `staging` branch's `docs/` folder. Pushing to master alone doesn't deploy. Publish with `/publish-it`, which fast-forwards staging
 
 **Deployed site:** https://www.galaxy-stats.com
 
@@ -38,7 +38,7 @@ make generate-sitemap
 ### Captain Pages (via Makefile)
 
 ```bash
-# Regenerate all captain pages + sitemap (standalone; not part of make report)
+# Regenerate all captain pages + sitemap (standalone; not part of make report; scrapes card ids + captain rules from guide.galaxy.fun first)
 make captains
 
 # Render captain pages only (no sitemap)
@@ -166,7 +166,7 @@ Each report is a single HTML file with no build step. Only the data and a short 
 
 **Report Sections:**
 - **Top Cards**: Bar chart showing card popularity across all winning decks
-- **Card Archetypes**: Clustered cards (Treasures, Candy, Mage, Pirates, Animals, Toys)
+- **Card Archetypes**: Cards grouped by archetype (see `etl/config/archetypes.json`)
 - **Captain Analysis**: Signature cards (lift) and best 12 picks per captain
 
 ### ETL Scripts Details
@@ -184,8 +184,8 @@ See `.claude/reference/etl-scripts.md` for detailed script usage, flags, and adj
    - Check auto-generated clusters in `etl/dist/events/2026-04/auto-analysis.json`
    - Update `etl/config/archetypes.json` to add overrides
    - Re-run: `make etl-finalize-with-overrides EVENT_ID=2026-04` → `make etl-render EVENT_ID=2026-04` → `make copy-report EVENT_ID=2026-04`
-5. **Regenerate captain pages**: `make captains` — `make report` does not refresh them, so the new month won't appear on captain pages without this. Month rows there link to the new report only once it's published in `docs/reports/`.
-6. **Commit and push**: GitHub Pages will auto-deploy
+5. **Regenerate captain pages and the leaderboard**: `make captains` then `make leaderboard`. `make report` refreshes neither, so the new month won't appear there without this. Month rows on captain pages link to the new report only once it's published in `docs/reports/`. If `make captains` warns that captains' rules changed after a balance patch, run `make etl-scrape-captain-rules REFRESH=1` and `make etl-render-captains`.
+6. **Commit and publish**: commit on master, then run `/publish-it` to push master and fast-forward `staging`. GitHub Pages deploys staging in about a minute. Confirm with the `verify` skill (`verify.sh doctor live` and `verify.sh check live`).
 
 The landing page `docs/index.html` is maintained by hand: add a row for the new event and move its LATEST badge to it (step 6 of the `process-month` skill).
 
@@ -195,7 +195,7 @@ Reports use a consistent dark theme:
 - **Background**: `#0d0f14` (deep blue-black)
 - **Accent**: `#c8a96e` (gold for treasures/highlights)
 - **Typography**: Playfair Display (headers), IBM Plex Mono (data), IBM Plex Sans (body)
-- **Color coding**: Each archetype has a unique color (gold, pink, purple, blue, green, gray)
+- **Color coding**: Each archetype has its own color (`color` on each cluster in `analysis.json`)
 
 Report styling lives in `docs/assets/`, not in `render_report.py`'s HTML template: `galaxy-report.css` is shared by reports, the leaderboard and captain pages, and `captains.css` is layered on for captain pages. A change there affects every published page at once.
 
@@ -204,7 +204,9 @@ Pages link these files as `?v=<ASSET_VERSION>`, which is baked in at render time
 ## Skills
 
 Project-specific skills are in `.claude/skills/`:
-- `reddit-post` — Generate tournament meta posts for Reddit from analysis JSON
+- `process-month` runs the monthly workflow. It fetches the event page, builds the report, lists new uncategorized cards, fetches captain art, refreshes the captain pages and leaderboard, makes the preview image and adds the `docs/index.html` row.
+- `reddit-post` drafts the monthly Reddit post from `make post-stats` and appends it to `context/reddit.md`.
+- `verify` serves `docs/` locally and drives pages in a browser, or proves a staging push is live.
 
 ## Troubleshooting
 
@@ -222,7 +224,7 @@ Uses the five canonical triage roles: needs-triage, needs-info, ready-for-agent,
 
 ### Domain docs
 
-Single-context repo with `CONTEXT.md` and `docs/adr/` at the root. See `.claude/reference/domain.md`.
+See `.claude/reference/domain.md`.
 
 
 ## Important Reminders:

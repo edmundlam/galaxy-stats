@@ -1,4 +1,4 @@
-.PHONY: help install report report-auto parse-event analyze-event render-report copy-report generate-sitemap lint format clean etl-finalize etl-finalize-with-overrides captains etl-render-captains etl-render-leaderboard leaderboard etl-scrape-captain-rules etl-scrape-cards
+.PHONY: help install report report-auto parse-event analyze-event render-report copy-report generate-sitemap lint format clean etl-finalize etl-finalize-with-overrides captains etl-render-captains etl-render-leaderboard leaderboard etl-scrape-captain-rules etl-scrape-cards post-stats
 
 # === Configuration ===
 ETL_DIST = etl/dist/events
@@ -63,6 +63,9 @@ etl-render-leaderboard:		## Render cross-event leaderboard page from all events
 	cd etl && uv run scripts/render_leaderboard.py
 
 leaderboard: etl-render-leaderboard generate-sitemap		## Generate leaderboard page + sitemap (standalone)
+
+post-stats:		## Print the stats brief for a Reddit post (EVENT_ID=2026-12 PREV_ID=2026-11)
+	cd etl && uv run scripts/post_stats.py $(EVENT_ID) $(if $(PREV_ID),--prev $(PREV_ID))
 
 etl-scrape-captain-rules:		## Scrape captain rules text from guide.galaxy.fun into etl/dist/captain_rules.json (REFRESH=1 overwrites changed rules after a balance patch)
 	cd etl && uv run scripts/scrape_captain_rules.py $(if $(REFRESH),--refresh)
