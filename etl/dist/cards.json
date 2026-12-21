@@ -2814,5 +2814,25 @@
   "world_shrub": {
     "name": "World Shrub",
     "cid": 1316
+  },
+  "faebulous": {
+    "name": "Faebulous",
+    "cid": 4069
+  },
+  "keykeeper": {
+    "name": "Keykeeper",
+    "cid": 4062
+  },
+  "pigment": {
+    "name": "Pigment",
+    "cid": 4065
+  },
+  "zenah_the_zoologist": {
+    "name": "Zenah the Zoologist",
+    "cid": 4067
+  },
+  "painted_egg": {
+    "name": "Painted Egg",
+    "cid": 4066
   }
 }

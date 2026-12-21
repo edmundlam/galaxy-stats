@@ -49,25 +49,34 @@
       "id": "2026-11",
       "short": "Nov",
       "total": 348
+    },
+    {
+      "id": "2026-12",
+      "short": "Dec",
+      "total": 276
     }
   ],
   "stats": {
-    "players": 2093,
-    "events": 10,
-    "longest_streak": 9,
-    "repeat_pct": 26
+    "players": 2200,
+    "events": 11,
+    "longest_streak": 10,
+    "repeat_pct": 28
   },
   "most_wins": [
     {
       "name": "Astrid The Cat",
-      "wins": 9
+      "wins": 10
     },
     {
       "name": "XenoGemini",
-      "wins": 9
+      "wins": 10
     },
     {
       "name": "Fouxdufafa",
+      "wins": 8
+    },
+    {
+      "name": "Promil",
       "wins": 8
     },
     {
@@ -75,11 +84,23 @@
       "wins": 7
     },
     {
-      "name": "Katsuu",
+      "name": "Conker",
       "wins": 7
     },
     {
-      "name": "Promil",
+      "name": "dob",
+      "wins": 7
+    },
+    {
+      "name": "Estanislau",
+      "wins": 7
+    },
+    {
+      "name": "hogehoge",
+      "wins": 7
+    },
+    {
+      "name": "Katsuu",
       "wins": 7
     },
     {
@@ -87,7 +108,23 @@
       "wins": 7
     },
     {
+      "name": "tretherio",
+      "wins": 7
+    },
+    {
+      "name": "yujinskii",
+      "wins": 7
+    },
+    {
       "name": "!!!",
+      "wins": 6
+    },
+    {
+      "name": "AgraZero",
+      "wins": 6
+    },
+    {
+      "name": "Briguy",
       "wins": 6
     },
     {
@@ -95,23 +132,15 @@
       "wins": 6
     },
     {
-      "name": "Conker",
+      "name": "Cjswoosh23",
       "wins": 6
     },
     {
-      "name": "dob",
+      "name": "CrilaPeoty",
       "wins": 6
     },
     {
       "name": "eccelleente",
-      "wins": 6
-    },
-    {
-      "name": "Estanislau",
-      "wins": 6
-    },
-    {
-      "name": "hogehoge",
       "wins": 6
     },
     {
@@ -127,31 +156,35 @@
       "wins": 6
     },
     {
+      "name": "Pastafarianx",
+      "wins": 6
+    },
+    {
+      "name": "Poomermon",
+      "wins": 6
+    },
+    {
+      "name": "Serenity",
+      "wins": 6
+    },
+    {
       "name": "shortelf",
       "wins": 6
     },
     {
-      "name": "tretherio",
-      "wins": 6
-    },
-    {
-      "name": "yujinskii",
-      "wins": 6
-    },
-    {
-      "name": "AgraZero",
+      "name": "BeakerDan",
       "wins": 5
     },
     {
-      "name": "Briguy",
+      "name": "BeKindUnwind",
       "wins": 5
     },
     {
-      "name": "Cjswoosh23",
+      "name": "Chazz Big Bone",
       "wins": 5
     },
     {
-      "name": "CrilaPeoty",
+      "name": "clone103",
       "wins": 5
     },
     {
@@ -159,7 +192,15 @@
       "wins": 5
     },
     {
+      "name": "Dragalar",
+      "wins": 5
+    },
+    {
       "name": "dtrooper",
+      "wins": 5
+    },
+    {
+      "name": "Echelon",
       "wins": 5
     },
     {
@@ -171,7 +212,15 @@
       "wins": 5
     },
     {
+      "name": "Grgapm",
+      "wins": 5
+    },
+    {
       "name": "Hikikomori",
+      "wins": 5
+    },
+    {
+      "name": "Idos",
       "wins": 5
     },
     {
@@ -184,6 +233,10 @@
     },
     {
       "name": "kannami",
+      "wins": 5
+    },
+    {
+      "name": "Kunoka",
       "wins": 5
     },
     {
@@ -207,7 +260,7 @@
       "wins": 5
     },
     {
-      "name": "Pastafarianx",
+      "name": "OneThena",
       "wins": 5
     },
     {
@@ -215,15 +268,15 @@
       "wins": 5
     },
     {
-      "name": "Poomermon",
-      "wins": 5
-    },
-    {
       "name": "Ryohten",
       "wins": 5
     },
     {
-      "name": "Serenity",
+      "name": "SeveroQuo",
+      "wins": 5
+    },
+    {
+      "name": "Sfeltbelt",
       "wins": 5
     },
     {
@@ -231,15 +284,31 @@
       "wins": 5
     },
     {
+      "name": "Xzenith",
+      "wins": 5
+    },
+    {
       "name": "A-Bar",
       "wins": 4
     },
     {
-      "name": "BeakerDan",
+      "name": "ash blossom",
       "wins": 4
     },
     {
-      "name": "BeKindUnwind",
+      "name": "AsuiKitsune",
+      "wins": 4
+    },
+    {
+      "name": "AuroraAdventus",
+      "wins": 4
+    },
+    {
+      "name": "Bboy",
+      "wins": 4
+    },
+    {
+      "name": "bexic",
       "wins": 4
     },
     {
@@ -251,11 +320,11 @@
       "wins": 4
     },
     {
-      "name": "Chazz Big Bone",
+      "name": "Cactuspuppy",
       "wins": 4
     },
     {
-      "name": "clone103",
+      "name": "ChekhovsGum",
       "wins": 4
     },
     {
@@ -271,15 +340,11 @@
       "wins": 4
     },
     {
+      "name": "czhihong",
+      "wins": 4
+    },
+    {
       "name": "DeadlyQueen",
-      "wins": 4
-    },
-    {
-      "name": "Dragalar",
-      "wins": 4
-    },
-    {
-      "name": "Echelon",
       "wins": 4
     },
     {
@@ -287,23 +352,31 @@
       "wins": 4
     },
     {
+      "name": "FlyingSushi",
+      "wins": 4
+    },
+    {
+      "name": "GankedByWife",
+      "wins": 4
+    },
+    {
       "name": "GoodDigestion",
       "wins": 4
     },
     {
-      "name": "Grgapm",
+      "name": "Haumph",
       "wins": 4
     },
     {
-      "name": "Idos",
+      "name": "ima",
+      "wins": 4
+    },
+    {
+      "name": "Immy",
       "wins": 4
     },
     {
       "name": "Justini12",
-      "wins": 4
-    },
-    {
-      "name": "Kunoka",
       "wins": 4
     },
     {
@@ -312,6 +385,14 @@
     },
     {
       "name": "Magus of the Moon",
+      "wins": 4
+    },
+    {
+      "name": "ManacleRend",
+      "wins": 4
+    },
+    {
+      "name": "MAWRAT",
       "wins": 4
     },
     {
@@ -331,7 +412,19 @@
       "wins": 4
     },
     {
+      "name": "Mrk_ling",
+      "wins": 4
+    },
+    {
+      "name": "Nanonox",
+      "wins": 4
+    },
+    {
       "name": "NickNPrince",
+      "wins": 4
+    },
+    {
+      "name": "Nicopootato",
       "wins": 4
     },
     {
@@ -343,7 +436,7 @@
       "wins": 4
     },
     {
-      "name": "OneThena",
+      "name": "Pastullio",
       "wins": 4
     },
     {
@@ -355,11 +448,7 @@
       "wins": 4
     },
     {
-      "name": "SeveroQuo",
-      "wins": 4
-    },
-    {
-      "name": "Sfeltbelt",
+      "name": "remember",
       "wins": 4
     },
     {
@@ -367,116 +456,32 @@
       "wins": 4
     },
     {
+      "name": "SSJ5GOKU",
+      "wins": 4
+    },
+    {
       "name": "syntaxProper",
       "wins": 4
-    },
-    {
-      "name": "Terroking",
-      "wins": 4
-    },
-    {
-      "name": "TheOtterRaft",
-      "wins": 4
-    },
-    {
-      "name": "turtleherd",
-      "wins": 4
-    },
-    {
-      "name": "Uli",
-      "wins": 4
-    },
-    {
-      "name": "Xzenith",
-      "wins": 4
-    },
-    {
-      "name": "Zazacon",
-      "wins": 4
-    },
-    {
-      "name": "adub",
-      "wins": 3
-    },
-    {
-      "name": "Armadi",
-      "wins": 3
-    },
-    {
-      "name": "Arromir",
-      "wins": 3
-    },
-    {
-      "name": "aseraphim",
-      "wins": 3
-    },
-    {
-      "name": "ash blossom",
-      "wins": 3
-    },
-    {
-      "name": "AsuiKitsune",
-      "wins": 3
-    },
-    {
-      "name": "AuroraAdventus",
-      "wins": 3
-    },
-    {
-      "name": "Bboy",
-      "wins": 3
-    },
-    {
-      "name": "bexic",
-      "wins": 3
-    },
-    {
-      "name": "BoeBoe",
-      "wins": 3
-    },
-    {
-      "name": "bourdi",
-      "wins": 3
-    },
-    {
-      "name": "Bulo",
-      "wins": 3
-    },
-    {
-      "name": "Burbrujix",
-      "wins": 3
-    },
-    {
-      "name": "BustopherJones",
-      "wins": 3
-    },
-    {
-      "name": "Cactuspuppy",
-      "wins": 3
-    },
-    {
-      "name": "Channing",
-      "wins": 3
     }
   ],
   "longest_streaks": [
     {
       "name": "XenoGemini",
-      "length": 9,
+      "length": 10,
       "start": 1,
-      "end": 9
+      "end": 10
+    },
+    {
+      "name": "Promil",
+      "length": 8,
+      "start": 3,
+      "end": 10
     },
     {
       "name": "Applechips",
       "length": 7,
       "start": 2,
       "end": 8
-    },
-    {
-      "name": "Promil",
-      "length": 7,
-      "start": 3,
-      "end": 9
     },
     {
       "name": "Astrid The Cat",
@@ -489,6 +494,12 @@
       "length": 6,
       "start": 3,
       "end": 8
+    },
+    {
+      "name": "dob",
+      "length": 5,
+      "start": 6,
+      "end": 10
     },
     {
       "name": "Fouxdufafa",
@@ -515,16 +526,40 @@
       "end": 4
     },
     {
+      "name": "OneThena",
+      "length": 5,
+      "start": 6,
+      "end": 10
+    },
+    {
+      "name": "Astrid The Cat",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
+      "name": "Bboy",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
+      "name": "BeakerDan",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
+      "name": "Cjswoosh23",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
       "name": "Cynic",
       "length": 4,
       "start": 4,
       "end": 7
-    },
-    {
-      "name": "dob",
-      "length": 4,
-      "start": 6,
-      "end": 9
     },
     {
       "name": "eccelleente",
@@ -533,10 +568,22 @@
       "end": 9
     },
     {
+      "name": "Echelon",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
       "name": "Falanwe",
       "length": 4,
       "start": 5,
       "end": 8
+    },
+    {
+      "name": "GankedByWife",
+      "length": 4,
+      "start": 7,
+      "end": 10
     },
     {
       "name": "hogehoge",
@@ -545,22 +592,28 @@
       "end": 5
     },
     {
-      "name": "OneThena",
-      "length": 4,
-      "start": 6,
-      "end": 9
-    },
-    {
       "name": "perrythepig",
       "length": 4,
       "start": 2,
       "end": 5
     },
     {
+      "name": "Poomermon",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
       "name": "Ryohten",
       "length": 4,
       "start": 4,
       "end": 7
+    },
+    {
+      "name": "SSJ5GOKU",
+      "length": 4,
+      "start": 7,
+      "end": 10
     },
     {
       "name": "Sycaris",
@@ -575,28 +628,64 @@
       "end": 3
     },
     {
+      "name": "watson",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
+      "name": "ythehunter",
+      "length": 4,
+      "start": 7,
+      "end": 10
+    },
+    {
       "name": "!!!",
       "length": 3,
       "start": 3,
       "end": 5
     },
     {
-      "name": "Astrid The Cat",
+      "name": "adalaba",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
     },
     {
-      "name": "Bboy",
+      "name": "AgraZero",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
     },
     {
-      "name": "BeakerDan",
+      "name": "Akaipo",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "bexic",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Briguy",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Bugiardo",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Chazz Big Bone",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "ChekhovsGum",
@@ -605,10 +694,46 @@
       "end": 8
     },
     {
-      "name": "Cjswoosh23",
+      "name": "Conker",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Cowboy John",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "CrilaPeoty",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "czhihong",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "DitchDigger4000",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Dragalar",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Dross",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "dtrooper",
@@ -617,10 +742,10 @@
       "end": 6
     },
     {
-      "name": "Echelon",
+      "name": "Estanislau",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
     },
     {
       "name": "f300XEN",
@@ -641,10 +766,22 @@
       "end": 9
     },
     {
-      "name": "GankedByWife",
+      "name": "Grgapm",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Idos",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Immy",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "Jampot",
@@ -659,6 +796,12 @@
       "end": 4
     },
     {
+      "name": "Jymba",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
       "name": "Kairoswe",
       "length": 3,
       "start": 7,
@@ -669,6 +812,12 @@
       "length": 3,
       "start": 0,
       "end": 2
+    },
+    {
+      "name": "Kunoka",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "Kvkriemhild",
@@ -689,6 +838,12 @@
       "end": 4
     },
     {
+      "name": "ManacleRend",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
       "name": "MAWRAT",
       "length": 3,
       "start": 6,
@@ -699,6 +854,12 @@
       "length": 3,
       "start": 4,
       "end": 6
+    },
+    {
+      "name": "MLZT",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "Motumbo",
@@ -725,6 +886,18 @@
       "end": 9
     },
     {
+      "name": "Pastafarianx",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Pastullio",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
       "name": "Pirifius",
       "length": 3,
       "start": 6,
@@ -737,10 +910,10 @@
       "end": 2
     },
     {
-      "name": "Poomermon",
+      "name": "remember",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
     },
     {
       "name": "RiKindred",
@@ -755,16 +928,52 @@
       "end": 9
     },
     {
-      "name": "SSJ5GOKU",
+      "name": "SeveroQuo",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Sfeltbelt",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Snej",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Sollace",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "SuperBuddha",
       "length": 3,
       "start": 7,
       "end": 9
+    },
+    {
+      "name": "Thumby",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "tretherio",
+      "length": 3,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "triAngel",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "TurquoiseLink",
@@ -779,10 +988,16 @@
       "end": 9
     },
     {
-      "name": "watson",
+      "name": "Tyrannosaur!",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "VeryUpsetMob",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "XQN",
@@ -791,10 +1006,16 @@
       "end": 3
     },
     {
-      "name": "ythehunter",
+      "name": "yujinskii",
       "length": 3,
-      "start": 7,
-      "end": 9
+      "start": 8,
+      "end": 10
+    },
+    {
+      "name": "Zavydiel",
+      "length": 3,
+      "start": 8,
+      "end": 10
     },
     {
       "name": "!!!",
@@ -839,234 +1060,19 @@
       "end": 4
     },
     {
-      "name": "adalaba",
+      "name": "adrianc",
       "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "adub",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "AgraZero",
-      "length": 2,
-      "start": 5,
-      "end": 6
-    },
-    {
-      "name": "AgraZero",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "Aikiriwae",
-      "length": 2,
-      "start": 4,
-      "end": 5
-    },
-    {
-      "name": "Akaipo",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "Alirea",
-      "length": 2,
-      "start": 7,
-      "end": 8
-    },
-    {
-      "name": "Alnate",
-      "length": 2,
-      "start": 7,
-      "end": 8
-    },
-    {
-      "name": "Anomaly",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "Arcaeus",
-      "length": 2,
-      "start": 2,
-      "end": 3
-    },
-    {
-      "name": "Arcaues",
-      "length": 2,
-      "start": 2,
-      "end": 3
-    },
-    {
-      "name": "ArhioUkr",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "Armadi",
-      "length": 2,
-      "start": 2,
-      "end": 3
-    },
-    {
-      "name": "Arromir",
-      "length": 2,
-      "start": 1,
-      "end": 2
-    },
-    {
-      "name": "aseraphim",
-      "length": 2,
-      "start": 7,
-      "end": 8
-    },
-    {
-      "name": "ash blossom",
-      "length": 2,
-      "start": 7,
-      "end": 8
-    },
-    {
-      "name": "AsuiKitsune",
-      "length": 2,
-      "start": 4,
-      "end": 5
-    },
-    {
-      "name": "AtlasMessiah",
-      "length": 2,
-      "start": 6,
-      "end": 7
-    },
-    {
-      "name": "AuroraAdventus",
-      "length": 2,
-      "start": 5,
-      "end": 6
-    },
-    {
-      "name": "Belthezar",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "bexic",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "blacklotus",
-      "length": 2,
-      "start": 2,
-      "end": 3
-    },
-    {
-      "name": "Blast0is3",
-      "length": 2,
-      "start": 3,
-      "end": 4
-    },
-    {
-      "name": "Bleech",
-      "length": 2,
-      "start": 0,
-      "end": 1
-    },
-    {
-      "name": "Bleech",
-      "length": 2,
-      "start": 3,
-      "end": 4
-    },
-    {
-      "name": "Bobini",
-      "length": 2,
-      "start": 2,
-      "end": 3
-    },
-    {
-      "name": "bobobono",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "BoeBoe",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "Bolegda",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "Botticus9",
-      "length": 2,
-      "start": 7,
-      "end": 8
-    },
-    {
-      "name": "bourdi",
-      "length": 2,
-      "start": 7,
-      "end": 8
-    },
-    {
-      "name": "Briguy",
-      "length": 2,
-      "start": 5,
-      "end": 6
-    },
-    {
-      "name": "Briguy",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "BubbleZ",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "buffet",
-      "length": 2,
-      "start": 2,
-      "end": 3
-    },
-    {
-      "name": "Bugiardo",
-      "length": 2,
-      "start": 8,
-      "end": 9
-    },
-    {
-      "name": "burgundymyr",
-      "length": 2,
-      "start": 2,
-      "end": 3
+      "start": 9,
+      "end": 10
     }
   ],
   "active_streaks": [
     {
       "name": "XenoGemini",
-      "length": 9,
+      "length": 10,
       "wins": [
         false,
+        true,
         true,
         true,
         true,
@@ -1080,7 +1086,7 @@
     },
     {
       "name": "Promil",
-      "length": 7,
+      "length": 8,
       "wins": [
         false,
         false,
@@ -1088,21 +1094,6 @@
         true,
         true,
         true,
-        true,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Fouxdufafa",
-      "length": 5,
-      "wins": [
-        true,
-        true,
-        false,
-        true,
-        false,
         true,
         true,
         true,
@@ -1112,7 +1103,7 @@
     },
     {
       "name": "dob",
-      "length": 4,
+      "length": 5,
       "wins": [
         false,
         true,
@@ -1121,21 +1112,6 @@
         true,
         false,
         true,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "eccelleente",
-      "length": 4,
-      "wins": [
-        false,
-        false,
-        true,
-        false,
-        true,
-        false,
         true,
         true,
         true,
@@ -1144,7 +1120,7 @@
     },
     {
       "name": "OneThena",
-      "length": 4,
+      "length": 5,
       "wins": [
         false,
         false,
@@ -1152,6 +1128,7 @@
         false,
         false,
         false,
+        true,
         true,
         true,
         true,
@@ -1160,7 +1137,7 @@
     },
     {
       "name": "Astrid The Cat",
-      "length": 3,
+      "length": 4,
       "wins": [
         true,
         true,
@@ -1169,6 +1146,7 @@
         true,
         true,
         false,
+        true,
         true,
         true,
         true
@@ -1176,7 +1154,7 @@
     },
     {
       "name": "Bboy",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         false,
@@ -1185,6 +1163,7 @@
         false,
         false,
         false,
+        true,
         true,
         true,
         true
@@ -1192,7 +1171,7 @@
     },
     {
       "name": "BeakerDan",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         false,
@@ -1201,6 +1180,7 @@
         true,
         false,
         false,
+        true,
         true,
         true,
         true
@@ -1208,7 +1188,7 @@
     },
     {
       "name": "Cjswoosh23",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         true,
@@ -1217,6 +1197,7 @@
         false,
         false,
         false,
+        true,
         true,
         true,
         true
@@ -1224,7 +1205,7 @@
     },
     {
       "name": "Echelon",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         true,
@@ -1234,21 +1215,6 @@
         false,
         false,
         true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Fjord",
-      "length": 3,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true,
         true
@@ -1256,7 +1222,7 @@
     },
     {
       "name": "GankedByWife",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         false,
@@ -1266,53 +1232,6 @@
         false,
         false,
         true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Kairoswe",
-      "length": 3,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Lunco",
-      "length": 3,
-      "wins": [
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "NickNPrince",
-      "length": 3,
-      "wins": [
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
         true,
         true,
         true
@@ -1320,7 +1239,7 @@
     },
     {
       "name": "Poomermon",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         false,
@@ -1330,21 +1249,6 @@
         true,
         false,
         true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "sacakewalk",
-      "length": 3,
-      "wins": [
-        true,
-        true,
-        false,
-        true,
-        false,
-        true,
-        false,
         true,
         true,
         true
@@ -1352,7 +1256,7 @@
     },
     {
       "name": "SSJ5GOKU",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         false,
@@ -1362,37 +1266,6 @@
         false,
         false,
         true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "SuperBuddha",
-      "length": 3,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "turtleherd",
-      "length": 3,
-      "wins": [
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
         true,
         true,
         true
@@ -1400,7 +1273,7 @@
     },
     {
       "name": "watson",
-      "length": 3,
+      "length": 4,
       "wins": [
         false,
         false,
@@ -1409,6 +1282,7 @@
         false,
         false,
         false,
+        true,
         true,
         true,
         true
@@ -1416,6 +1290,23 @@
     },
     {
       "name": "ythehunter",
+      "length": 4,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "adalaba",
       "length": 3,
       "wins": [
         false,
@@ -1425,78 +1316,15 @@
         false,
         false,
         false,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "!!!",
-      "length": 2,
-      "wins": [
-        true,
-        false,
         false,
         true,
-        true,
-        true,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "4tlas",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "adalaba",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "adub",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
         true,
         true
       ]
     },
     {
       "name": "AgraZero",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         true,
@@ -1506,13 +1334,14 @@
         true,
         true,
         false,
+        true,
         true,
         true
       ]
     },
     {
       "name": "Akaipo",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1523,60 +1352,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "Anomaly",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "ArhioUkr",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Belthezar",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "bexic",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1587,60 +1369,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "bobobono",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "BoeBoe",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Bolegda",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Briguy",
-      "length": 2,
+      "length": 3,
       "wins": [
         true,
         false,
@@ -1651,28 +1386,13 @@
         true,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "BubbleZ",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Bugiardo",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1683,92 +1403,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "burroohhh",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Cage",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Calisov",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Channing",
-      "length": 2,
-      "wins": [
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "charpentier",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Chazz Big Bone",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1779,44 +1420,13 @@
         true,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "chieFren",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "CleverDisplayName",
-      "length": 2,
-      "wins": [
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Conker",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         true,
@@ -1827,28 +1437,13 @@
         true,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "Corn1ty",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Cowboy John",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1859,28 +1454,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "CowsAreFood",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "CrilaPeoty",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1891,28 +1471,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "Cursed",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "czhihong",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -1923,124 +1488,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "DadaYaga",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Dark Cloud",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "deadfly",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Decree",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "DefaultChar",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Diablo the Cheater",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "diorge",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
         true,
         true
       ]
     },
     {
       "name": "DitchDigger4000",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -2051,44 +1505,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "DKillaKai",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "donderillo",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Dragalar",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         true,
@@ -2098,13 +1521,14 @@
         false,
         false,
         false,
+        true,
         true,
         true
       ]
     },
     {
       "name": "Dross",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -2115,60 +1539,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "ElricTheRed",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "ElronCupboard",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "EpicVapor126",
-      "length": 2,
-      "wins": [
-        false,
-        true,
-        false,
-        true,
-        false,
-        true,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Estanislau",
-      "length": 2,
+      "length": 3,
       "wins": [
         true,
         false,
@@ -2179,204 +1556,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "EvilDans",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Fiorious",
-      "length": 2,
-      "wins": [
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "FireOak",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        true,
-        true,
-        true,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Fitz21",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Fleece",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Foxor",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Fuetsu",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Game Boy Color",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "GanelonSan",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "gcob",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "GiftsForgiven",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "GoblinSav",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Grgapm",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -2387,44 +1573,13 @@
         true,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "H4nd",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Hihatonttu",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Idos",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -2434,13 +1589,14 @@
         true,
         false,
         false,
+        true,
         true,
         true
       ]
     },
     {
       "name": "Immy",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         true,
@@ -2451,92 +1607,13 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "ImpromptuDuel",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "inigomontoya18",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "IsamaruWayne",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Jess3_14",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "JoeOnToast",
-      "length": 2,
-      "wins": [
-        true,
-        false,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Jymba",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         false,
@@ -2547,63 +1624,408 @@
         false,
         false,
         true,
-        true
-      ]
-    },
-    {
-      "name": "Katsuu",
-      "length": 2,
-      "wins": [
-        false,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "KKanadian",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "KTFlaSh",
-      "length": 2,
-      "wins": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
         true,
         true
       ]
     },
     {
       "name": "Kunoka",
-      "length": 2,
+      "length": 3,
       "wins": [
         false,
         true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "ManacleRend",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "MLZT",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Pastafarianx",
+      "length": 3,
+      "wins": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Pastullio",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "remember",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "SeveroQuo",
+      "length": 3,
+      "wins": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Sfeltbelt",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Snej",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Sollace",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Thumby",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "tretherio",
+      "length": 3,
+      "wins": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "triAngel",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Tyrannosaur!",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "VeryUpsetMob",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "yujinskii",
+      "length": 3,
+      "wins": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Zavydiel",
+      "length": 3,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "adrianc",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "AlphaFrog",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "AsuiKitsune",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "BeKindUnwind",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Blobbo",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Candy muncher",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Concretement",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
         false,
         false,
         false,
@@ -2615,27 +2037,12 @@
       ]
     },
     {
-      "name": "kurisu",
+      "name": "Dreams",
       "length": 2,
       "wins": [
         false,
         false,
         true,
-        false,
-        false,
-        true,
-        true,
-        false,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "Lanxion",
-      "length": 2,
-      "wins": [
-        false,
-        false,
         false,
         false,
         false,
@@ -2647,13 +2054,337 @@
       ]
     },
     {
-      "name": "Last Crusader",
+      "name": "Druborg",
       "length": 2,
       "wins": [
         false,
         false,
         false,
         false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Evelyth",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Fafner",
+      "length": 2,
+      "wins": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Filobel",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "HamiMiami",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Hungryhungryhomer",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "JakobHelms",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Jenkinz",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Karso",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "MagicSven",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Mrk_ling",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "MrSnear",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mryapiyapo2",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Neon2015",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "NoTworthy",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "pandafarmer",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Rambo408",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Reiderrabbit",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "SanderTFT",
+      "length": 2,
+      "wins": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Xzenith",
+      "length": 2,
+      "wins": [
+        false,
+        true,
+        false,
+        true,
+        true,
         false,
         false,
         false,
@@ -2667,29 +2398,42 @@
     "captains": [
       {
         "name": "Astrid The Cat",
-        "captains": 9
+        "captains": 10
       },
       {
         "name": "XenoGemini",
-        "captains": 9
+        "captains": 10
       },
       {
-        "name": "Fouxdufafa",
+        "name": "dob",
         "captains": 7
       }
     ],
-    "loyal": [],
+    "loyal": [
+      {
+        "name": "Bugiardo",
+        "wins": 3,
+        "captain": "Luna",
+        "slug": "luna"
+      },
+      {
+        "name": "SSJ5GOKU",
+        "wins": 3,
+        "captain": "Mira",
+        "slug": "mira"
+      }
+    ],
     "comeback": [
       {
-        "name": "Fafner",
+        "name": "Syllabi",
+        "gap": 9
+      },
+      {
+        "name": "AnomanderRake",
         "gap": 8
       },
       {
-        "name": "Scoranio",
-        "gap": 8
-      },
-      {
-        "name": "Thenian",
+        "name": "EpicHippo",
         "gap": 8
       }
     ]

@@ -30,6 +30,7 @@
   "dragonmother": "On turn 2, get a bonus Mysterious Egg.",
   "dungeon_master": "Treasures you discover from Heroes and Villains are one rarity higher.\nYour first shop each turn always has a Hero or a Villain in it.",
   "elec_drake": "Your treasure buffs are improved by +2/+1.",
+  "faebulous": "All your characters are Fae (in addition to their other types).",
   "faker_the_caker_baker": "When you sweeten your Candy, sweeten it again.",
   "frowny_the_clown": "Recruit the character with the lowest attack from the shop 3 times to get a Common treasure. (X)",
   "galileo_galilei": "When I see a Celestial in your shop, give buffs from your treasures +1/+1.",
@@ -46,6 +47,7 @@
   "izanami": "After five of your characters are KO'd, summon a random Farewell character.",
   "jason_of_the_argonauts": "Every 3 turns, add a Co-Captain.",
   "jay_sparrow": "Double your Hunt abilities.",
+  "keykeeper": "You start with a Skeleton Key. When you lose a fight, get another one if yours is used up.",
   "king_arthur": "Heroes in your shop have +2/+1.\nWhen you golden a character, double this bonus.",
   "king_midas": "Your characters go straight from Bronze to Gold.\nBut your heart is broken.",
   "lady_of_the_lake": "Collect five treasures to get a random Legendary character. (repeatable)",
@@ -77,6 +79,7 @@
   "omega_yellow": "When one of your characters gains Health, give it +2 Attack as well.",
   "omniverse_omnivore": "After you attack with 3 villains, sweeten your candy.",
   "osiris": "Starting on turn 3, at the start of each fight trigger all of your Farewell abilities in your front row.",
+  "pigment": "Your first shop is the Painted Egg.",
   "preeminent_prodigy": "When you cast a spell, buffs from the next treasure you pick give an additional +1/+1. (X)",
   "princess_animall": "Your Animals are also Mages, Fae, Pirates, Heroes, and Villains.",
   "professor_whos_who": "Get a bonus shop full of spells every other turn (starting on turn 3).",
@@ -117,5 +120,6 @@
   "wizard_headmaster": "Cast three spells to get a random Uncommon Mage. (X)",
   "yakety_yak_yak": "Characters in your third shop each turn have double stats.",
   "zagreus": "When one of your hearts is emptied, discover a treasure of your shop's level.",
+  "zenah_the_zoologist": "On turn 8, double the stats on the abilities of all your Animals everywhere.",
   "zheng_yi_sao": "After you attack with 5 Pirates, get a bonus shop of all Pirates."
 }
