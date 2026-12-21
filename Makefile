@@ -64,8 +64,8 @@ etl-render-leaderboard:		## Render cross-event leaderboard page from all events
 
 leaderboard: etl-render-leaderboard generate-sitemap		## Generate leaderboard page + sitemap (standalone)
 
-etl-scrape-captain-rules:		## Scrape captain rules text from guide.galaxy.fun into etl/dist/captain_rules.json (one-time / on new captains)
-	cd etl && uv run scripts/scrape_captain_rules.py
+etl-scrape-captain-rules:		## Scrape captain rules text from guide.galaxy.fun into etl/dist/captain_rules.json (REFRESH=1 overwrites changed rules after a balance patch)
+	cd etl && uv run scripts/scrape_captain_rules.py $(if $(REFRESH),--refresh)
 
 etl-scrape-cards:		## Scrape card names + cids from guide.galaxy.fun into etl/dist/cards.json (runs as part of make captains)
 	cd etl && uv run scripts/scrape_cards.py

@@ -4,9 +4,11 @@
 Fetches https://guide.galaxy.fun/cards/?type=captain (server-rendered — each
 <db-card> embeds data-card-key and data-card-text) and merges the rules text
 into etl/dist/captain_rules.json as {snake_case_key: rules_text}. Existing
-entries are never overwritten, mirroring parse_event.py's merge semantics.
+entries are kept by default, mirroring parse_event.py's merge semantics, and
+any whose guide text has changed (e.g. after a balance patch) are listed.
+Pass --refresh to overwrite them with the guide text.
 
-Usage: uv run scripts/scrape_captain_rules.py
+Usage: uv run scripts/scrape_captain_rules.py [--refresh]
 """
 
 import argparse
@@ -41,9 +43,14 @@ def extract_rules(page_html: str) -> dict[str, str]:
     return rules
 
 
-def merge_rules(existing: dict[str, str], scraped: dict[str, str]) -> dict[str, str]:
-    """Merge scraped rules into existing map, never overwriting an entry."""
-    return {**scraped, **existing}
+def merge_rules(existing: dict[str, str], scraped: dict[str, str], refresh: bool = False) -> dict[str, str]:
+    """Merge scraped rules into existing map; existing entries win unless refresh is set."""
+    return {**existing, **scraped} if refresh else {**scraped, **existing}
+
+
+def changed_rules(existing: dict[str, str], scraped: dict[str, str]) -> list[str]:
+    """Keys stored in existing whose scraped text differs."""
+    return [key for key in existing if key in scraped and scraped[key] != existing[key]]
 
 
 def main() -> int:
@@ -55,6 +62,11 @@ def main() -> int:
         help="Path to etl/dist (default: ../dist relative to this script)",
     )
     parser.add_argument("--url", default=GUIDE_URL, help="Guide cards list URL")
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Overwrite stored rules whose guide text has changed (e.g. after a balance patch)",
+    )
     args = parser.parse_args()
 
     with urllib.request.urlopen(args.url) as response:
@@ -67,11 +79,17 @@ def main() -> int:
 
     rules_path = args.dist_dir / "captain_rules.json"
     existing = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path.exists() else {}
-    merged = merge_rules(existing, scraped)
+    changed = changed_rules(existing, scraped)
+    merged = merge_rules(existing, scraped, refresh=args.refresh)
     rules_path.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
 
     added = len(merged) - len(existing)
     print(f"✓ Wrote {rules_path} ({len(scraped)} scraped, {added} new, {len(merged)} total)")
+    if changed:
+        verb = "Refreshed" if args.refresh else "Kept stored text for"
+        print(f"{'✓' if args.refresh else '⚠'} {verb} {len(changed)} changed captain(s): {', '.join(changed)}")
+        if not args.refresh:
+            print("  Re-run with REFRESH=1 (make) or --refresh to update them.")
     return 0
 
 

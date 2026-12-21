@@ -2,7 +2,7 @@
 
 import json
 
-from scripts.scrape_captain_rules import extract_rules, merge_rules
+from scripts.scrape_captain_rules import changed_rules, extract_rules, merge_rules
 
 SAMPLE_HTML = """
 <li class="card-item" data-searchable="baldr you start with 4 hearts captain">
@@ -57,6 +57,18 @@ def test_merge_rules_never_overwrites():
     existing = {"baldr": "Old text."}
     merged = merge_rules(existing, {"baldr": "New text.", "ammit": "Fresh."})
     assert merged == {"baldr": "Old text.", "ammit": "Fresh."}
+
+
+def test_merge_rules_refresh_overwrites_and_keeps_unscraped():
+    existing = {"baldr": "Old text.", "retired": "Kept."}
+    merged = merge_rules(existing, {"baldr": "New text.", "ammit": "Fresh."}, refresh=True)
+    assert merged == {"baldr": "New text.", "retired": "Kept.", "ammit": "Fresh."}
+
+
+def test_changed_rules_lists_stored_keys_whose_text_differs():
+    existing = {"baldr": "Old text.", "ammit": "Same.", "retired": "Gone from guide."}
+    scraped = {"baldr": "New text.", "ammit": "Same.", "fresh": "Brand new."}
+    assert changed_rules(existing, scraped) == ["baldr"]
 
 
 def test_merge_rules_round_trips_json(tmp_path):
