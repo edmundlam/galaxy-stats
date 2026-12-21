@@ -88,6 +88,10 @@ Reports include automated SEO features:
 
 The sitemap is automatically updated during `make report` and `make report-auto`.
 
+## Analytics
+
+Umami tracks the site (website ID `9d92bc0f-3019-480b-b295-2e79921d2792`, shown as "Galaxy Stats" in the Umami MCP tools). The tracking script only records visits on www.galaxy-stats.com, so local and curl checks don't add to the numbers. Each `etl/scripts/render_*.py` template embeds the ID in its Umami script tag.
+
 ## Architecture
 
 ### Directory Structure
