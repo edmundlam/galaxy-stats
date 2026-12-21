@@ -28,6 +28,6 @@ Preconditions:
 
 ## Gotchas
 
-- Rules text is scraped once per captain. After a balance patch, run `make etl-scrape-captain-rules REFRESH=1`, then `make etl-render-captains`. A plain run only warns with `⚠ Kept stored text for N changed captain(s)`.
+- `make captains` scrapes a captain's rules text once and keeps it after that. After a balance patch, run `make etl-scrape-captain-rules REFRESH=1`, then `make etl-render-captains`. A plain run only warns with `⚠ Kept stored text for N changed captain(s)`.
 - A captain's portrait shows only if `docs/assets/captains-img/<snake_key>__300.webp` exists. A missing file means no image, with no error.
 - The clipboard may be blocked in headless runs, which shows `Copy failed`. Report that as an environment skip, not a page bug, unless it also fails in a headed browser.

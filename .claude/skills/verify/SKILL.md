@@ -7,7 +7,7 @@ description: Verify the Galaxy Stats static site (www.galaxy-stats.com) by servi
 
 The site is static HTML in `docs/`, with no build step. GitHub Pages serves the `staging` branch's `/docs` folder at https://www.galaxy-stats.com (legacy build, custom domain from `docs/CNAME`). Pages link assets with relative paths, so a plain static server over `docs/` behaves like production.
 
-All commands run from the repo root. The helper is `.claude/skills/verify/scripts/verify.sh`; run it with no arguments for usage.
+All commands run from the repo root. The helper is `.claude/skills/verify/scripts/verify.sh`. Run it with no arguments to print its usage.
 
 ## Launch
 
@@ -41,7 +41,7 @@ The feature recipes are in [features/README.md](features/README.md).
 
 ## Evidence
 
-Evidence goes under `context/verify/<RUN_ID>/{local,live}/`, which git ignores through the user's global `context` rule. `RUN_ID` defaults to a timestamp; set it once per run so curl and browser artifacts land together (`RUN_ID=dec-report verify.sh check local`). `summary.txt` records the base URL, the `origin/staging` SHA for live runs, and one verdict per path.
+Evidence goes under `context/verify/<RUN_ID>/{local,live}/`, which git ignores through the user's global `context` rule. `RUN_ID` defaults to a timestamp. Set it once per run so the curl and browser artifacts share one folder, for example `RUN_ID=dec-report verify.sh check local`. `summary.txt` records the base URL, the `origin/staging` SHA for live runs, and one verdict per path.
 
 Proof standards:
 - Drive the page the way a reader does: click tabs, toggles and filters. Don't call page JS from `browser_evaluate` to set state.
