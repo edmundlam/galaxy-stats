@@ -270,9 +270,9 @@ function copyDeckCards(cards, evt, props) {
   const complete = cids.every(Boolean);
   const { text } = buildDeckExport(captain.name, cards, complete ? cids : null);
   copyDeckText(text).then(ok => {
-    if (!ok) { toast('Copy failed'); return; }
+    if (!ok) { toast('Copy failed'); trackEvt('deck-copy-fail', { source: evt }); return; }
     toast(complete ? 'Copied' : 'Copied (no IDs)');
-    trackEvt(evt, props);
+    trackEvt(evt, { ...props, ids: complete });
   });
 }
 
@@ -364,6 +364,29 @@ function renderIndex() {
   });
 }
 
+// Month chips and preset buttons share one path: render now, track once the
+// selection has been stable for MONTH_FILTER_SETTLE_MS (people build ranges chip by chip).
+const MONTH_FILTER_SETTLE_MS = 1000;
+function wireMonthFilter(render) {
+  const filter = document.getElementById('month-filter');
+  const chips = Array.from(filter.querySelectorAll('input'));
+  let timer, via;
+  function changed(source) {
+    via = source;
+    render();
+    clearTimeout(timer);
+    timer = setTimeout(() => trackEvt('month-filter', {
+      months: chips.filter(cb => cb.checked).map(cb => cb.dataset.month).join(','), via }),
+    MONTH_FILTER_SETTLE_MS);
+  }
+  chips.forEach(cb => cb.addEventListener('change', () => changed('chip')));
+  filter.querySelectorAll('.month-preset').forEach(btn => btn.addEventListener('click', () => {
+    const n = btn.dataset.preset === 'all' ? chips.length : Number(btn.dataset.preset);
+    chips.forEach((cb, i) => { cb.checked = i >= chips.length - n; });
+    changed('preset');
+  }));
+}
+
 // Init: each page ships exactly one data payload; render it and wire its chips.
 if (document.getElementById('captain-data')) {
   if (document.querySelector('#best12-table tbody')?.rows.length) {
@@ -373,25 +396,14 @@ if (document.getElementById('captain-data')) {
   } else {
     renderBest12();
   }
-  document.querySelectorAll('#month-filter input')
-    .forEach(cb => cb.addEventListener('change', () => {
-      best12Limit = 12; renderBest12();
-      trackEvt('month-filter', { months: Array.from(
-        document.querySelectorAll('#month-filter input:checked'))
-        .map(cb => cb.dataset.month).join(',') });
-    }));
+  wireMonthFilter(() => { best12Limit = 12; renderBest12(); });
   document.getElementById('best12-more')
     ?.addEventListener('click', () => { best12Limit += 12; renderBest12();
       trackEvt('best12-more', { shown: best12Limit }); });
 }
 if (document.getElementById('captains-data')) {
   renderIndex();
-  document.querySelectorAll('#month-filter input')
-    .forEach(cb => cb.addEventListener('change', () => { renderIndex();
-      trackEvt('month-filter', { months: Array.from(
-        document.querySelectorAll('#month-filter input:checked'))
-        .map(cb => cb.dataset.month).join(',') });
-    }));
+  wireMonthFilter(renderIndex);
 }
 
 // Deck-pill card lookups open guide.galaxy.fun; one delegated listener covers all rows

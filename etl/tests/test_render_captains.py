@@ -1044,3 +1044,15 @@ def test_captains_index_has_no_brand_eyebrow(events_dir, captains_file):
     html = render_index_page(caps, "https://example.com")
     assert "Meta Analysis</a>" not in html
     assert "<h1>Captain Tier List</h1>" in html
+
+
+def test_index_renders_month_preset_buttons(three_events_dir, captains_file):
+    caps = aggregate_captains(three_events_dir, captains_file)
+    html = render_index_page(caps, "https://example.com")
+    assert re.findall(r'<button type="button" class="month-preset" data-preset="(\w+)"', html) == ["1", "3", "all"]
+
+
+def test_captain_page_renders_month_preset_buttons(events_dir, captains_file):
+    caps = aggregate_captains(events_dir, captains_file)
+    html = render_captain_page(caps["galileo-galilei"], "https://example.com")
+    assert re.findall(r'<button type="button" class="month-preset" data-preset="(\w+)"', html) == ["1", "3", "all"]

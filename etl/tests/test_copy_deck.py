@@ -10,6 +10,7 @@ from scripts.render_captains import build_card_cids, deck_used_slugs
 
 REPO = Path(__file__).resolve().parents[2]
 JS = REPO / "docs" / "assets" / "copy-deck.js"
+CAPTAINS_JS = REPO / "docs" / "assets" / "captains.js"
 
 GOLDEN = """Once Upon a Galaxy - Galaxy Stats Decklist
 4052-4036-4014-4005-4043-4039-4011-4049-2159-4048-4001-2006-4029
@@ -160,6 +161,118 @@ console.log(JSON.stringify({
     assert result["bubbleListeners"] == 0, "a bubble-phase registration runs after the ancestor onclick"
     assert result["prevented"], "preventDefault must cancel the <summary> toggle on captain pages"
     assert not result["ancestorFired"], "inline onclick on the header must never fire"
+
+
+def click_copy(clipboard_ok: bool, cids: str | None) -> list[dict]:
+    """Click a copy-deck button in node and return the umami events it tracked."""
+    cids_field = f", cids: {json.dumps(cids)}" if cids else ""
+    clipboard = "Promise.resolve()" if clipboard_ok else "Promise.reject(new Error('denied'))"
+    sim = f"""
+const tracked = [];
+window.umami = {{ track: (name, props) => tracked.push({{ name, props }}) }};
+navigator.clipboard.writeText = () => {clipboard};
+document.execCommand = () => false;
+document.body = {{ appendChild() {{}} }};
+document.createElement = () => ({{ setAttribute() {{}}, style: {{}}, select() {{}}, remove() {{}} }});
+const row = {{ querySelectorAll: () => [{{ textContent: 'Card A' }}] }};
+const btn = {{
+  dataset: {{ captain: 'Cap'{cids_field} }},
+  closest: (sel) => sel === 'button.copy-deck' ? btn : row,
+  innerHTML: '', setAttribute() {{}}, removeAttribute() {{}},
+}};
+registrations.find((r) => r.capture).fn({{ target: btn, preventDefault() {{}}, stopPropagation() {{}} }});
+setTimeout(() => console.log(JSON.stringify(tracked)), 0);
+"""
+    script = CAPTURE_STUB + JS.read_text() + sim
+    return json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+
+
+def test_deck_copy_with_all_ids_tracks_ids_true():
+    assert click_copy(True, "1-2") == [
+        {"name": "deck-copy", "props": {"page": "report", "captain": "Cap", "ids": True}}
+    ]
+
+
+def test_deck_copy_without_ids_tracks_ids_false():
+    assert click_copy(True, None) == [
+        {"name": "deck-copy", "props": {"page": "report", "captain": "Cap", "ids": False}}
+    ]
+
+
+def test_failed_copy_tracks_deck_copy_fail():
+    assert click_copy(False, "1-2") == [{"name": "deck-copy-fail", "props": {"page": "report", "captain": "Cap"}}]
+
+
+def month_filter_events(steps: str, months: int = 5) -> dict:
+    """Load captains.js in node, wire a month filter of `months` chips, run `steps`, return renders + tracked events."""
+    sim = f"""
+const tracked = [], timers = new Map();
+let nextTimer = 1, renders = 0;
+const window = {{ umami: {{ track: (name, props) => tracked.push({{ name, props }}) }} }};
+globalThis.setTimeout = (fn) => {{ timers.set(nextTimer, fn); return nextTimer++; }};
+globalThis.clearTimeout = (id) => timers.delete(id);
+const settle = () => {{ [...timers.values()].forEach((fn) => fn()); timers.clear(); }};
+const chips = Array.from({{ length: {months} }}, (_, i) => {{
+  const handlers = {{}};
+  return {{ checked: true, dataset: {{ month: 'm' + (i + 1) }}, handlers,
+            addEventListener: (_t, fn) => {{ handlers.change = fn; }} }};
+}});
+const presets = ['1', '3', 'all'].map((preset) => {{
+  const btn = {{ dataset: {{ preset }}, addEventListener: (_t, fn) => {{ btn.click = fn; }} }};
+  return btn;
+}});
+const filter = {{
+  querySelectorAll: (sel) => sel === 'input' ? chips : presets,
+}};
+const document = {{
+  getElementById: (id) => id === 'month-filter' ? filter : null,
+  querySelectorAll: () => [],
+  addEventListener() {{}},
+}};
+"""
+    script = (
+        sim
+        + CAPTAINS_JS.read_text()
+        + f"""
+wireMonthFilter(() => renders++);
+const clickChip = (i) => {{ chips[i].checked = !chips[i].checked; chips[i].handlers.change(); }};
+const clickPreset = (name) => presets.find((p) => p.dataset.preset === name).click();
+{steps}
+console.log(JSON.stringify({{ renders, tracked }}));
+"""
+    )
+    return json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+
+
+def test_rapid_chip_clicks_render_each_time_but_track_once_with_settled_months():
+    out = month_filter_events("clickChip(0); clickChip(1); clickChip(2); settle();")
+    assert out["renders"] == 3
+    assert out["tracked"] == [{"name": "month-filter", "props": {"months": "m4,m5", "via": "chip"}}]
+
+
+def test_preset_latest_checks_only_newest_chip():
+    out = month_filter_events("clickPreset('1'); settle();")
+    assert out["tracked"] == [{"name": "month-filter", "props": {"months": "m5", "via": "preset"}}]
+
+
+def test_preset_last_three_checks_newest_three():
+    out = month_filter_events("clickPreset('3'); settle();")
+    assert out["tracked"][0]["props"]["months"] == "m3,m4,m5"
+
+
+def test_preset_last_three_with_two_chips_checks_both():
+    out = month_filter_events("clickChip(0); clickPreset('3'); settle();", months=2)
+    assert out["tracked"][0]["props"]["months"] == "m1,m2"
+
+
+def test_preset_all_checks_every_chip():
+    out = month_filter_events("clickPreset('1'); clickPreset('all'); settle();")
+    assert out["tracked"][0]["props"] == {"months": "m1,m2,m3,m4,m5", "via": "preset"}
+
+
+def test_via_reports_source_of_last_change():
+    out = month_filter_events("clickPreset('1'); clickChip(0); settle();")
+    assert out["tracked"][0]["props"]["via"] == "chip"
 
 
 @pytest.fixture(autouse=True)

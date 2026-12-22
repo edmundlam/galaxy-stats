@@ -83,9 +83,10 @@ document.addEventListener('click', (e) => {
       } else {
         showCopyFeedback(btn, CHECK_ICON);
       }
-      window.umami?.track('deck-copy', { page: COPY_DECK_PAGE, captain: btn.dataset.captain });
+      window.umami?.track('deck-copy', { page: COPY_DECK_PAGE, captain: btn.dataset.captain, ids: missing.length === 0 });
     } else {
       showCopyFeedback(btn, FAIL_ICON, 'Copy failed');
+      window.umami?.track('deck-copy-fail', { page: COPY_DECK_PAGE, captain: btn.dataset.captain });
     }
   });
 }, true);
