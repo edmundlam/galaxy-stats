@@ -199,16 +199,14 @@ def test_deck_copy_without_ids_tracks_ids_false():
     ]
 
 
-def test_failed_copy_tracks_deck_copy_fail():
-    assert click_copy(False, "1-2") == [{"name": "deck-copy-fail", "props": {"page": "report", "captain": "Cap"}}]
-
-
 def month_filter_events(steps: str, months: int = 5) -> dict:
     """Load captains.js in node, wire a month filter of `months` chips, run `steps`, return renders + tracked events."""
     sim = f"""
 const tracked = [], timers = new Map();
 let nextTimer = 1, renders = 0;
-const window = {{ umami: {{ track: (name, props) => tracked.push({{ name, props }}) }} }};
+const pageListeners = {{}};
+const window = {{ umami: {{ track: (name, props) => tracked.push({{ name, props }}) }},
+                 addEventListener: (type, fn) => {{ pageListeners[type] = fn; }} }};
 globalThis.setTimeout = (fn) => {{ timers.set(nextTimer, fn); return nextTimer++; }};
 globalThis.clearTimeout = (id) => timers.delete(id);
 const settle = () => {{ [...timers.values()].forEach((fn) => fn()); timers.clear(); }};
@@ -227,7 +225,8 @@ const filter = {{
 const document = {{
   getElementById: (id) => id === 'month-filter' ? filter : null,
   querySelectorAll: () => [],
-  addEventListener() {{}},
+  visibilityState: 'visible',
+  addEventListener: (type, fn) => {{ pageListeners[type] = fn; }},
 }};
 """
     script = (
@@ -273,6 +272,87 @@ def test_preset_all_checks_every_chip():
 def test_via_reports_source_of_last_change():
     out = month_filter_events("clickPreset('1'); clickChip(0); settle();")
     assert out["tracked"][0]["props"]["via"] == "chip"
+
+
+def test_pagehide_flushes_pending_month_filter_event_once():
+    out = month_filter_events("clickPreset('1'); pageListeners.pagehide(); settle();")
+    assert out["tracked"] == [{"name": "month-filter", "props": {"months": "m5", "via": "preset"}}]
+
+
+def test_hidden_visibility_flushes_pending_month_filter_event():
+    out = month_filter_events(
+        "clickPreset('3'); document.visibilityState = 'hidden'; pageListeners.visibilitychange(); settle();"
+    )
+    assert [e["props"]["months"] for e in out["tracked"]] == ["m3,m4,m5"]
+
+
+def test_visible_visibility_change_does_not_flush():
+    out = month_filter_events("clickPreset('3'); pageListeners.visibilitychange();")
+    assert out["tracked"] == []
+
+
+def test_pagehide_with_nothing_pending_tracks_nothing():
+    out = month_filter_events("pageListeners.pagehide();")
+    assert out["tracked"] == []
+
+
+def test_pagehide_after_settled_event_does_not_repeat_it():
+    out = month_filter_events("clickPreset('1'); settle(); pageListeners.pagehide();")
+    assert len(out["tracked"]) == 1
+
+
+def captain_copy_events(clipboard_ok: bool, action: str) -> list[dict]:
+    """Load copy-deck.js + captains.js on a captain page stub, run `action`, return tracked umami events."""
+    clipboard = "Promise.resolve()" if clipboard_ok else "Promise.reject(new Error('denied'))"
+    sim = f"""
+const tracked = [];
+const window = {{ umami: {{ track: (name, props) => tracked.push({{ name, props }}) }},
+                 addEventListener() {{}} }};
+const navigator = {{ clipboard: {{ writeText: () => {clipboard} }} }};
+const payload = {{ name: 'Cap', months: [], cardCids: {{ Cap: '1' }} }};
+const stubEl = {{ rows: [], dataset: {{}}, classList: {{ add() {{}}, remove() {{}}, toggle() {{}} }}, style: {{}},
+                  appendChild() {{}}, append() {{}}, setAttribute() {{}}, select() {{}}, remove() {{}},
+                  addEventListener() {{}}, querySelector: () => null }};
+const document = {{
+  currentScript: {{ dataset: {{ page: 'captain' }} }},
+  getElementById: (id) => id === 'captain-data' ? {{ textContent: JSON.stringify(payload) }}
+    : id === 'month-filter' ? {{ querySelectorAll: () => [] }} : null,
+  querySelector: () => stubEl,
+  querySelectorAll: () => [],
+  createElement: () => ({{ ...stubEl }}),
+  body: {{ appendChild() {{}} }},
+  execCommand: () => false,
+  addEventListener() {{}},
+}};
+"""
+    script = (
+        sim
+        + JS.read_text()
+        + CAPTAINS_JS.read_text()
+        + f"""
+{action}
+setTimeout(() => console.log(JSON.stringify(tracked)), 0);
+"""
+    )
+    return json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+
+
+def test_copy_top_12_tracks_captain_page_and_ids():
+    assert captain_copy_events(True, "copyTop12();") == [
+        {"name": "copy-top-12", "props": {"captain": "Cap", "page": "captain", "ids": True}}
+    ]
+
+
+def test_captain_page_copy_failure_tracks_source():
+    assert captain_copy_events(False, "copyTop12();") == [
+        {"name": "deck-copy-fail", "props": {"captain": "Cap", "page": "captain", "source": "copy-top-12"}}
+    ]
+
+
+def test_report_copy_failure_tracks_source():
+    assert click_copy(False, "1-2") == [
+        {"name": "deck-copy-fail", "props": {"page": "report", "captain": "Cap", "source": "deck-copy"}}
+    ]
 
 
 @pytest.fixture(autouse=True)

@@ -22,7 +22,7 @@ except ImportError:  # run directly via make: sys.path[0] is scripts/
     from site_nav import render_site_nav
 
 BASE_URL = "https://www.galaxy-stats.com"
-ASSET_VERSION = "14"
+ASSET_VERSION = "15"
 FONTS_HREF = (
     "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900"
     "&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
@@ -391,9 +391,11 @@ def _archetype_chips(captain: dict) -> str:
 
 
 MONTH_PRESETS = (
+    '<span class="month-presets">'
     '<button type="button" class="month-preset" data-preset="1">Latest</button>'
     '<button type="button" class="month-preset" data-preset="3">Last 3</button>'
     '<button type="button" class="month-preset" data-preset="all">All</button>'
+    "</span>"
 )
 
 
@@ -405,14 +407,14 @@ def _month_chips(month_ids: list[str], checked: set[str] | None = None) -> str:
         checked: Month ids to check (None = all checked)
 
     Returns:
-        HTML string of label elements followed by the preset buttons
+        HTML string of label elements preceded by the preset buttons row
     """
     chips = "".join(
         f'<label class="month-chip"><input type="checkbox"{" checked" if checked is None or m in checked else ""}'
         f' data-month="{escape(m)}">{escape(m)}</label>'
         for m in month_ids
     )
-    return chips + MONTH_PRESETS
+    return MONTH_PRESETS + chips
 
 
 def render_captain_page(

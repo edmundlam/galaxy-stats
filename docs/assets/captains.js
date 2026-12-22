@@ -270,9 +270,9 @@ function copyDeckCards(cards, evt, props) {
   const complete = cids.every(Boolean);
   const { text } = buildDeckExport(captain.name, cards, complete ? cids : null);
   copyDeckText(text).then(ok => {
-    if (!ok) { toast('Copy failed'); trackEvt('deck-copy-fail', { source: evt }); return; }
+    if (!ok) { toast('Copy failed'); trackEvt('deck-copy-fail', { page: 'captain', source: evt }); return; }
     toast(complete ? 'Copied' : 'Copied (no IDs)');
-    trackEvt(evt, { ...props, ids: complete });
+    trackEvt(evt, { ...props, page: 'captain', ids: complete });
   });
 }
 
@@ -366,19 +366,25 @@ function renderIndex() {
 
 // Month chips and preset buttons share one path: render now, track once the
 // selection has been stable for MONTH_FILTER_SETTLE_MS (people build ranges chip by chip).
+// A pending event is flushed when the page hides, so tapping a preset then a link isn't lost.
 const MONTH_FILTER_SETTLE_MS = 1000;
 function wireMonthFilter(render) {
   const filter = document.getElementById('month-filter');
   const chips = Array.from(filter.querySelectorAll('input'));
   let timer, via;
+  function send() {
+    timer = null;
+    trackEvt('month-filter', { months: chips.filter(cb => cb.checked).map(cb => cb.dataset.month).join(','), via });
+  }
+  function flush() { if (timer) { clearTimeout(timer); send(); } }
   function changed(source) {
     via = source;
     render();
     clearTimeout(timer);
-    timer = setTimeout(() => trackEvt('month-filter', {
-      months: chips.filter(cb => cb.checked).map(cb => cb.dataset.month).join(','), via }),
-    MONTH_FILTER_SETTLE_MS);
+    timer = setTimeout(send, MONTH_FILTER_SETTLE_MS);
   }
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   chips.forEach(cb => cb.addEventListener('change', () => changed('chip')));
   filter.querySelectorAll('.month-preset').forEach(btn => btn.addEventListener('click', () => {
     const n = btn.dataset.preset === 'all' ? chips.length : Number(btn.dataset.preset);

@@ -17,11 +17,12 @@
   .month-chip:has(input:checked) { color:var(--accent); border-color:rgba(200,169,110,0.4);
                                    background:rgba(200,169,110,0.08); }
   .month-chip input { accent-color:var(--accent); margin:0; cursor:pointer; }
+  .month-presets { flex-basis:100%; display:flex; gap:6px; flex-wrap:wrap; }
   .month-preset { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px;
-                  text-transform:uppercase; color:var(--accent); background:none; min-height:36px;
-                  border:1px solid rgba(200,169,110,0.4); border-radius:2px; padding:5px 12px;
+                  text-transform:uppercase; color:var(--muted); background:none; min-height:36px;
+                  border:1px solid var(--border); border-radius:2px; padding:5px 12px;
                   cursor:pointer; transition:all 0.15s; }
-  .month-preset:hover { background:rgba(200,169,110,0.08); }
+  .month-preset:hover { color:var(--accent); border-color:rgba(200,169,110,0.4); }
   .more-btn { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase;
               color:var(--muted); background:none; border:1px solid var(--border); border-radius:2px;
               padding:8px 14px; margin-top:12px; cursor:pointer; transition:all 0.15s; }
